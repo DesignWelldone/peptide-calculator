@@ -30,3 +30,6 @@ No build step and no package.json: plain `index.html`, `navigation.js`/`.css`, `
 
 Git auto-deploy is off (`vercel.json`), so merging does not deploy; a deploy is started deliberately.
 Don't deploy to production without the owner's OK. See `docs/development-cost-controls.md`.
+
+## Look (house style)
+Every screen follows the DesignWelldone house style: `STYLE.md` in the private paper-one kit. Read it before changing anything people see. Main color here: sky.
