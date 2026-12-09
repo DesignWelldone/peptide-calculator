@@ -1,6 +1,6 @@
 {
   "app": "VialTrack",
-  "version": "14.5.1",
-  "build": 1451,
+  "version": "14.6.0",
+  "build": 1460,
   "update_behavior": "prompt"
 }
