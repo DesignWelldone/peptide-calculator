@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="./icons/paper-one/vial-180.png">
 
 <title>VialTrack</title>
-<meta name="vialtrack-version" content="14.5.1">
+<meta name="vialtrack-version" content="14.6.0">
 <meta name="description" content="Offline vial calculations, user-created protocols, inventory, history, and weight tracking.">
 <script>
 (function(){
@@ -26,6 +26,10 @@
     : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
   document.documentElement.dataset.theme = theme;
   document.documentElement.style.colorScheme = theme;
+  // Main color (team #169): any Paper One color, saved on this device; VialTrack's own is sky.
+  let accent = null;
+  try { accent = localStorage.getItem('vialtrack-accent'); } catch(e) {}
+  document.documentElement.dataset.accent = /^[a-z]{3,10}$/.test(accent || '') ? accent : 'sky';
 })();
 </script>
 <style>
@@ -53,8 +57,8 @@ h1{
 .subtitle{font-size:.96rem;color:var(--muted)}
 .offline-badge{
   display:inline-block;margin-top:10px;padding:5px 9px;border-radius:999px;
-  border:1px solid rgba(6,182,212,.35);color:var(--cyan);font-size:.72rem;font-weight:700;
-  letter-spacing:.08em;text-transform:uppercase;background:rgba(6,182,212,.07)
+  border:1px solid color-mix(in srgb,var(--po-accent) 35%,transparent);color:var(--cyan);font-size:.72rem;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;background:color-mix(in srgb,var(--po-accent) 7%,transparent)
 }
 .tabbar,.subtabs{
   display:flex;background:var(--panel2);border:1px solid var(--border);border-radius:12px;
@@ -66,10 +70,10 @@ h1{
 }
 .tab small{display:block;font-weight:400;font-size:.7rem;opacity:.8;margin-top:2px}
 .tab.active,.subtab.active{
-  background:rgba(6,182,212,.15);color:var(--cyan);border:1px solid rgba(6,182,212,.5);
-  box-shadow:0 0 14px rgba(6,182,212,.16)
+  background:color-mix(in srgb,var(--po-accent) 15%,transparent);color:var(--cyan);border:1px solid color-mix(in srgb,var(--po-accent) 50%,transparent);
+  box-shadow:0 0 14px color-mix(in srgb,var(--po-accent) 16%,transparent)
 }
-.tab:hover:not(.active),.subtab:hover:not(.active){background:rgba(6,182,212,.07);color:#fff}
+.tab:hover:not(.active),.subtab:hover:not(.active){background:color-mix(in srgb,var(--po-accent) 7%,transparent);color:#fff}
 .card{
   background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:27px;
 }
@@ -104,13 +108,13 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
   color:#64748b;font-size:.78rem;font-weight:750;letter-spacing:.07em;cursor:pointer
 }
 .unitBtn.active{
-  background:rgba(6,182,212,.17);border-color:rgba(6,182,212,.55);color:var(--cyan)
+  background:color-mix(in srgb,var(--po-accent) 17%,transparent);border-color:color-mix(in srgb,var(--po-accent) 55%,transparent);color:var(--cyan)
 }
 .calc{
-  width:100%;padding:14px;border-radius:14px;background:rgba(6,182,212,.12);
-  border:1px solid rgba(6,182,212,.45);color:var(--cyan);font-size:1rem;font-weight:650;cursor:pointer
+  width:100%;padding:14px;border-radius:14px;background:color-mix(in srgb,var(--po-accent) 12%,transparent);
+  border:1px solid color-mix(in srgb,var(--po-accent) 45%,transparent);color:var(--cyan);font-size:1rem;font-weight:650;cursor:pointer
 }
-.calc:hover{background:rgba(6,182,212,.22);border-color:var(--cyan);color:#fff;box-shadow:0 0 22px rgba(6,182,212,.25)}
+.calc:hover{background:color-mix(in srgb,var(--po-accent) 22%,transparent);border-color:var(--cyan);color:#fff;box-shadow:0 0 22px color-mix(in srgb,var(--po-accent) 25%,transparent)}
 .syringe-select{margin:4px 0 17px}
 .syringe-label{font-size:.67rem;font-weight:750;color:#8e8e93;letter-spacing:.1em;text-transform:uppercase;margin-bottom:9px}
 .syringes{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
@@ -118,7 +122,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
   background:var(--panel2);border:1px solid #1e3a5f;border-radius:12px;padding:11px 8px 9px;
   color:#fff;cursor:pointer;text-align:center;transition:.18s
 }
-.syringe-choice.active{border-color:rgba(6,182,212,.62);background:rgba(6,182,212,.10);box-shadow:0 0 12px rgba(6,182,212,.12)}
+.syringe-choice.active{border-color:color-mix(in srgb,var(--po-accent) 62%,transparent);background:color-mix(in srgb,var(--po-accent) 10%,transparent);box-shadow:0 0 12px color-mix(in srgb,var(--po-accent) 12%,transparent)}
 .mini-syringe{height:30px;position:relative;margin-bottom:7px}
 .mini-syringe:before{content:"";position:absolute;left:8%;right:8%;top:11px;height:8px;background:#d8dde6;border:1px solid #8e9aaa;border-radius:2px}
 .mini-syringe:after{content:"";position:absolute;right:1%;top:14px;width:9%;height:2px;background:#7a8494}
@@ -129,11 +133,11 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
   padding:27px 23px 23px;margin-top:21px
 }
 .drawbox{
-  text-align:center;background:rgba(6,182,212,.07);border:1px solid rgba(6,182,212,.3);
-  border-radius:14px;padding:20px;margin-bottom:17px;box-shadow:0 0 24px rgba(6,182,212,.06)
+  text-align:center;background:color-mix(in srgb,var(--po-accent) 7%,transparent);border:1px solid color-mix(in srgb,var(--po-accent) 30%,transparent);
+  border-radius:14px;padding:20px;margin-bottom:17px;box-shadow:0 0 24px color-mix(in srgb,var(--po-accent) 6%,transparent)
 }
 .drawlabel{font-size:.7rem;font-weight:750;letter-spacing:.17em;text-transform:uppercase;color:var(--cyan)}
-.drawval{font-size:3.55rem;line-height:1.1;color:var(--cyan);font-weight:750;letter-spacing:-.03em;text-shadow:0 0 20px rgba(6,182,212,.33)}
+.drawval{font-size:3.55rem;line-height:1.1;color:var(--cyan);font-weight:750;letter-spacing:-.03em;text-shadow:0 0 20px color-mix(in srgb,var(--po-accent) 33%,transparent)}
 .drawval small{font-size:1.25rem;opacity:.78}
 .syringeWrap{margin:10px 0 18px}
 .syringeCanvas{width:100%;height:125px;display:block}
@@ -143,10 +147,10 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .metric .mval{font-size:1.72rem;line-height:1.1;font-weight:750;color:#fff;margin:5px 0 2px}
 .metric .munit{font-size:.67rem;color:#6e6e73;font-weight:650}
 .summary{text-align:center;color:#8e8e93;font-size:.84rem;margin:12px 0}
-.recommend{text-align:center;padding:11px;border-radius:10px;background:rgba(6,182,212,.08);border:1px solid rgba(6,182,212,.25);color:var(--cyan);font-size:.84rem;font-weight:550}
+.recommend{text-align:center;padding:11px;border-radius:10px;background:color-mix(in srgb,var(--po-accent) 8%,transparent);border:1px solid color-mix(in srgb,var(--po-accent) 25%,transparent);color:var(--cyan);font-size:.84rem;font-weight:550}
 .bigresult{
   display:none;text-align:center;margin-top:19px;padding:20px;border-radius:14px;
-  background:rgba(6,182,212,.07);border:1px solid rgba(6,182,212,.25)
+  background:color-mix(in srgb,var(--po-accent) 7%,transparent);border:1px solid color-mix(in srgb,var(--po-accent) 25%,transparent)
 }
 .bigresult .rlabel{font-size:.68rem;color:var(--cyan);font-weight:750;letter-spacing:.14em;text-transform:uppercase}
 .bigresult .rval{font-size:3rem;color:var(--cyan);font-weight:750;line-height:1.1}
@@ -167,14 +171,14 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .warning{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.2);border-radius:10px;padding:12px;margin-top:16px}
 .warning strong{display:block;color:#ffc107;font-size:.84rem;margin-bottom:3px}
 .warning p{color:#ffe082;font-size:.78rem}
-.reference{margin-top:12px;background:rgba(6,182,212,.04);border:1px solid #1e3a5f;border-radius:10px;padding:12px}
+.reference{margin-top:12px;background:color-mix(in srgb,var(--po-accent) 4%,transparent);border:1px solid #1e3a5f;border-radius:10px;padding:12px}
 .reference h4{font-size:.88rem;margin-bottom:7px}
-.refrow{display:grid;grid-template-columns:1fr auto 1fr;gap:9px;padding:5px 8px;background:rgba(6,182,212,.05);border-radius:6px;font-size:.78rem;margin-top:5px}
+.refrow{display:grid;grid-template-columns:1fr auto 1fr;gap:9px;padding:5px 8px;background:color-mix(in srgb,var(--po-accent) 5%,transparent);border-radius:6px;font-size:.78rem;margin-top:5px}
 .refrow span:first-child{text-align:right;color:#fff}.refrow span:nth-child(2){color:var(--cyan);font-weight:700}.refrow span:last-child{color:#e0e0e0}
 .specs{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:18px 20px;margin-bottom:14px}
 .specs h3{font-size:.96rem;margin-bottom:8px}.specs p{font-size:.8rem;color:var(--muted);margin-bottom:12px}
 .specgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
-.spec{background:rgba(6,182,212,.06);border-radius:9px;padding:9px 6px;text-align:center}
+.spec{background:color-mix(in srgb,var(--po-accent) 6%,transparent);border-radius:9px;padding:9px 6px;text-align:center}
 .spec small{display:block;font-size:.59rem;text-transform:uppercase;color:var(--muted2);font-weight:700;letter-spacing:.06em}
 .spec strong{font-size:.78rem;color:var(--text)}
 .verify,.tips,.detail{border-radius:14px;padding:17px 19px;margin-top:14px}
@@ -207,8 +211,8 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 }
 .installButton{
   appearance:none;
-  border:1px solid rgba(6,182,212,.55);
-  background:rgba(6,182,212,.12);
+  border:1px solid color-mix(in srgb,var(--po-accent) 55%,transparent);
+  background:color-mix(in srgb,var(--po-accent) 12%,transparent);
   color:var(--cyan);
   border-radius:10px;
   padding:9px 14px;
@@ -2624,20 +2628,20 @@ html[data-theme="light"] .linkedVialBadge,
 html[data-theme="light"] .historyActionBtn.activate{
   color:var(--cyan)!important;
 }
-html[data-theme="light"] .protocolDose,html[data-theme="light"] .protocolStatus.completed{color:var(--cyan)!important}html[data-theme="light"] .protocolStatus.skipped,html[data-theme="light"] .protocolActionBtn.warn{color:#74561d!important}html[data-theme="light"] .protocolActionBtn.primary{background:#086f63!important;border-color:#086f63!important;color:#fff!important}html[data-theme="light"] .protocolCard.completed{background:#eaf6f3!important;border-color:rgba(8,111,99,.24)!important}html[data-theme="light"] .protocolCard.skipped{background:#fbf6e8!important;opacity:1}html[data-theme="light"] .protocolCard.paused{opacity:1}
+html[data-theme="light"] .protocolDose,html[data-theme="light"] .protocolStatus.completed{color:var(--cyan)!important}html[data-theme="light"] .protocolStatus.skipped,html[data-theme="light"] .protocolActionBtn.warn{color:#74561d!important}html[data-theme="light"] .protocolActionBtn.primary{background:var(--po-accent)!important;border-color:var(--po-accent-border)!important;color:var(--po-on-accent)!important}html[data-theme="light"] .protocolCard.completed{background:var(--po-accent-soft)!important;border-color:var(--po-accent-border)!important}html[data-theme="light"] .protocolCard.skipped{background:#fbf6e8!important;opacity:1}html[data-theme="light"] .protocolCard.paused{opacity:1}
 html[data-theme="light"] .unitBtn{
   color:#4f5964!important;
   border-color:var(--line2)!important;
 }
 html[data-theme="light"] .installButton,
 html[data-theme="light"] .offline-badge{
-  background:#e5f3f1!important;
-  border-color:rgba(8,111,99,.32)!important;
+  background:var(--po-accent-soft)!important;
+  border-color:var(--po-accent-border)!important;
 }
 html[data-theme="light"] .roadmapPill,
 html[data-theme="light"] .pendingStockNotice,
 html[data-theme="light"] .saveConfirmation{
-  color:#125f56!important;
+  color:var(--po-accent-text)!important;
 }
 html[data-theme="light"] .historyActionBtn.danger,
 html[data-theme="light"] .logActionBtn.danger,
@@ -2934,7 +2938,8 @@ html[data-theme="light"] optgroup {
 }
 
 </style>
-<link rel="stylesheet" href="./navigation.css?v=14.5.1">
+<link rel="stylesheet" href="./navigation.css?v=14.6.0">
+<link rel="stylesheet" href="./paper-one-gestures.css?v=14.6.0">
 <style>#usagePanel .moreStaticRow select{justify-self:start;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--text);font:inherit}.usageStatus{margin:0;padding:0 14px 12px;color:var(--muted);font-size:.78rem}.usageStatus:empty{display:none}</style>
 </head>
 <body>
@@ -2960,10 +2965,20 @@ html[data-theme="light"] optgroup {
   </nav>
   </div>
   <div id="vialOptions" class="vialOptions" popover="auto" role="dialog" aria-label="Page options">
-    <h2>Page options</h2><div class="vialOptionsAppearance"><span>Appearance</span><span class="themeToggle" role="group" aria-label="Color mode"><button id="themeLightButton" type="button" onclick="setTheme('light')" aria-pressed="false">Light</button><button id="themeDarkButton" type="button" onclick="setTheme('dark')" aria-pressed="false">Dark</button></span></div>
-    <button id="vialOptionsRefresh" type="button" hidden onclick="closeVialOptions();renderBoard()">Refresh status board</button>
-    <button type="button" onclick="closeVialOptions();showView('more')">Settings &amp; backup</button>
-    <button type="button" onclick="closeVialOptions();exportHistory()">Export backup</button>
+    <div class="p1-sheet-grip" aria-hidden="true"><span></span></div>
+    <h2 class="vialOptionsTitle">Page options</h2>
+    <section class="vialOptionsGroup vialOptionRows">
+      <button id="vialOptionsRefresh" type="button" hidden onclick="closeVialOptions();renderBoard()">Refresh status board</button>
+      <button type="button" onclick="closeVialOptions();showView('more')">Settings &amp; backup</button>
+      <button type="button" onclick="closeVialOptions();exportHistory()">Export backup</button>
+    </section>
+    <section class="vialOptionsGroup vialLook" aria-label="Appearance">
+      <div class="vialLookLabel">Appearance</div>
+      <span class="vialLookLab">Color theme</span>
+      <div class="vialChips three" id="themeSeg" role="group" aria-label="Color theme"><button type="button" data-t="system">Auto</button><button type="button" data-t="light">Light</button><button type="button" data-t="dark">Dark</button></div>
+      <span class="vialLookLab">Main color</span>
+      <div class="vialChips colors" id="accentSeg" role="group" aria-label="Main color"></div>
+    </section>
   </div>
   <dialog id="vialNavigation" aria-labelledby="vialMenuTitle">
     <header class="vialMenuHead"><button id="vialMenuBack" class="vialIconButton" type="button" aria-label="Back to navigation" onclick="vialMenuPage('main')" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button><strong id="vialMenuTitle">VialTrack</strong><button class="vialIconButton" type="button" aria-label="Close navigation" onclick="closeVialMenu()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></header>
@@ -3407,7 +3422,7 @@ html[data-theme="light"] optgroup {
     <div class="moreGroup"><div class="moreGroupTitle">About</div>
       <button class="moreRow supportRow" type="button" disabled aria-disabled="true"><span class="moreRowIcon">$</span><span><strong>Support VialTrack</strong><small>Contributions are not available yet</small></span><span class="moreChevron">›</span></button>
       <button class="moreRow" type="button" onclick="showView('usage')"><span class="moreRowIcon"><svg class="appNavSvg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span><strong>Your Usage</strong><small>Which screens you use, kept on this device</small></span><span class="moreChevron">›</span></button>
-      <div class="moreStaticRow"><span><strong>VialTrack</strong><small>Version 14.5.1</small></span></div>
+      <div class="moreStaticRow"><span><strong>VialTrack</strong><small>Version 14.6.0</small></span></div>
       <div class="moreStaticRow"><span><strong>Data</strong><small>Stored on this device unless you export it</small></span></div>
     </div>
   </section>
@@ -3699,16 +3714,13 @@ function savedTheme(){
   }
 }
 function syncThemeControls(theme){
-  const light = q('themeLightButton');
-  const dark = q('themeDarkButton');
-  if(light){
-    light.classList.toggle('active', theme === 'light');
-    light.setAttribute('aria-pressed', String(theme === 'light'));
-  }
-  if(dark){
-    dark.classList.toggle('active', theme === 'dark');
-    dark.setAttribute('aria-pressed', String(theme === 'dark'));
-  }
+  // Team #169: Auto = follow the phone (nothing saved), like Blob and Homebase.
+  const pick = savedTheme() || 'system';
+  document.querySelectorAll('#themeSeg button').forEach(button => {
+    const on = button.dataset.t === pick;
+    button.classList.toggle('on', on);
+    button.setAttribute('aria-pressed', String(on));
+  });
 }
 function applyTheme(theme, persist){
   const next = theme === 'light' ? 'light' : 'dark';
@@ -3716,14 +3728,41 @@ function applyTheme(theme, persist){
   document.documentElement.style.colorScheme = next;
   const meta = q('themeColorMeta');
   if(meta) meta.setAttribute('content', next === 'light' ? '#FFFFFF' : '#080808');
-  syncThemeControls(next);
   if(persist){
     try { localStorage.setItem(VT_THEME_KEY, next); } catch(e) {}
   }
+  syncThemeControls(next);   // after saving: the highlight reads the saved choice (team #169 walk)
 }
 function setTheme(theme){
+  if(theme === 'system'){
+    try { localStorage.removeItem(VT_THEME_KEY); } catch(e) {}
+    applyTheme(preferredTheme(), false);
+    return;
+  }
   applyTheme(theme, true);
 }
+document.querySelectorAll('#themeSeg button').forEach(button => button.addEventListener('click', () => setTheme(button.dataset.t)));
+
+// Main color (team #169, owner 2026-12-08): any Paper One color, saved on this device. VialTrack's own is sky.
+const VT_ACCENT_KEY = 'vialtrack-accent';
+const VT_ACCENTS = [['sky','Sky','#9BB8CF'],['sage','Sage','#91A18D'],['rose','Rose','#D6A3AE'],['clay','Clay','#DDAA8E'],['butter','Butter','#DCC77F'],['lavender','Lavender','#B0A3CB'],['brass','Brass','#B6A06F'],['mauve','Mauve','#B6A1B5'],['teal','Teal','#75AEB8'],['steel','Steel','#8BA1B4'],['cocoa','Cocoa','#B18F81']];
+const VT_ACCENT_DEFAULT = 'sky';
+function currentAccent(){
+  try { const saved = localStorage.getItem(VT_ACCENT_KEY); if(VT_ACCENTS.some(item => item[0] === saved)) return saved; } catch(e) {}
+  return VT_ACCENT_DEFAULT;
+}
+function applyAccent(accent, quiet){
+  document.documentElement.dataset.accent = accent;
+  if(!quiet){ try { localStorage.setItem(VT_ACCENT_KEY, accent); } catch(e) {} }
+  document.querySelectorAll('#accentSeg button').forEach(button => {
+    const on = button.dataset.a === accent;
+    button.classList.toggle('on', on);
+    button.setAttribute('aria-pressed', String(on));
+  });
+}
+q('accentSeg').innerHTML = VT_ACCENTS.map(([id, name, fill]) => `<button type="button" data-a="${id}"><span class="dot" style="background:${fill}"></span>${name}</button>`).join('');
+q('accentSeg').querySelectorAll('button').forEach(button => button.addEventListener('click', () => applyAccent(button.dataset.a)));
+applyAccent(currentAccent(), true);
 
 applyTheme(savedTheme() || preferredTheme(), false);
 const themePreference = window.matchMedia('(prefers-color-scheme: light)');
@@ -4300,7 +4339,7 @@ async function exportHistory(){
   try{ protocols=await getAllProtocols(); protocolActions=await getAllProtocolActions(); }catch(e){}
   const payload = {
     app:'VialTrack',
-    version:'14.5.1',
+    version:'14.6.0',
     exportedAt:new Date().toISOString(),
     reconstitutions:records,
     stockInventory,
@@ -5901,7 +5940,7 @@ async function renderBoard(){
 
 
 <script>
-const VIAL_APP_VERSION = '14.5.1';
+const VIAL_APP_VERSION = '14.6.0';
 let vialTrackRegistration = null;
 let vialTrackWaitingWorker = null;
 let vialTrackUpdateDismissed = false;
@@ -6040,7 +6079,16 @@ async function eraseAllLocalData(){
   try{ if(vtDbPromise){ try{(await vtDbPromise).close()}catch(e){} } await new Promise((resolve,reject)=>{const r=indexedDB.deleteDatabase(VT_DB_NAME);r.onsuccess=resolve;r.onerror=()=>reject(r.error);r.onblocked=resolve;}); Object.keys(localStorage).filter(k=>k.toLowerCase().includes('vial')).forEach(k=>localStorage.removeItem(k)); location.reload(); }catch(e){alert('Could not erase local data. Close other VialTrack tabs and try again.')}
 }
 </script>
-<script src="./usage.js?v=14.5.1"></script>
-<script src="./navigation.js?v=14.5.1"></script>
+<script src="./usage.js?v=14.6.0"></script>
+<script src="./navigation.js?v=14.6.0"></script>
+<script type="module">
+// Team #169 (Look 4): the house page touches from the paper-one kit, same as Blob and Homebase.
+import { slideAwayTop, pullRefresh, sheetDrag } from './paper-one-gestures.js?v=14.6.0';
+const options = document.getElementById('vialOptions');
+slideAwayTop({ header: document.querySelector('.vialChrome'), skip: () => document.body.classList.contains('boardMode') || options.matches(':popover-open') });
+// A hard pull at the top redraws the page from what is saved on this phone (nothing is sent anywhere). Not on the status board.
+pullRefresh({ refresh: () => showView(currentView, { replace: true }), blocked: () => document.body.classList.contains('boardMode') || currentView === 'board' });
+sheetDrag(options, [options.querySelector('.p1-sheet-grip'), options.querySelector('.vialOptionsTitle')], () => { if (options.classList.contains('p1-sheet')) closeVialOptions(); });
+</script>
 </body>
 </html>

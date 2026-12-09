@@ -42,6 +42,11 @@ syncVialNavigation(currentView);
 q('vialNavigation').addEventListener('cancel',event=>{event.preventDefault();if(q('vialNavigation').dataset.menuPage !== 'main') vialMenuPage('main');else closeVialMenu();});
 
 function positionVialOptions(){
+  // Team #169: on phones the ⋮ menu is the house bottom sheet (grip, drag down to close); wider screens keep the drop-down.
+  const sheet=window.matchMedia('(max-width: 700px)').matches;
+  q('vialOptions').classList.toggle('p1-sheet', sheet);
+  q('vialOptions').scrollTop=0;
+  if(sheet) return;
   const bounds=q('vialOptionsButton').getBoundingClientRect();
   q('vialOptions').style.setProperty('--options-top', (bounds.bottom+8)+'px');
   q('vialOptions').style.setProperty('--options-right', Math.max(12,innerWidth-bounds.right)+'px');

@@ -2,7 +2,9 @@
 
 An offline-capable app for vial calculations, inventory, history, weight tracking, and a local status board. Personal records stay on the device unless the user exports a backup.
 
-Version 14.5.1 updates the VialTrack app icon, favicon and home-screen icons to the approved Paper One product family.
+Version 14.6.0 adds a Main color choice (⋮ > Appearance: sky by default, or any Paper One color, saved on this device), an Auto color theme that follows the phone, the ⋮ menu as a bottom sheet on phones, a top that slides away while scrolling, and a hard pull-down to redraw the page.
+
+Version 14.5.1 updated the VialTrack app icon, favicon and home-screen icons to the approved Paper One product family.
 
 Version 14.3.0 adds local protocol planning with daily, weekday, interval, and on/rest schedules; a Today board with complete, skip, and undo; linked-vial inventory updates; pause/resume/end controls; and protocol backup/restore.
 

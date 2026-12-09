@@ -1,0 +1,39 @@
+/* Paper One page gestures look v1.2.0 - GENERATED copy of DesignWelldone/paper-one gestures.css. Edit the kit, not this file. */
+/* ---- Paper One page gestures (team #167): the look for gestures.js. Same as Blob's bottomSheet.css (team #166). ---- */
+/* 1. Slide-away top. gestures.js sets data-p1-top-slide on the header: "lift" = sticky header over a page that scrolls
+   (it moves up), "collapse" = header above an inner list (it gives its height back). The bottom bar never moves. */
+[data-p1-top-slide]{transition:margin-top .22s ease,transform .22s ease,opacity .18s ease}
+[data-p1-top-slide="collapse"][data-p1-top-hidden]{margin-top:calc(-1 * var(--p1-header-height,120px));opacity:0;pointer-events:none}
+[data-p1-top-slide="lift"][data-p1-top-hidden]{transform:translateY(-100%);opacity:0;pointer-events:none}
+/* 2. Hard pull-down refresh: a round marker follows the finger; it fills with the main color once letting go will refresh. */
+/* The browser's own pull-to-refresh is off while the page has its own (gestures.js sets data-p1-pull on <html>). */
+html[data-p1-pull],html[data-p1-pull] body{overscroll-behavior-y:contain}
+.p1-pull{position:fixed;z-index:5200;top:calc(env(safe-area-inset-top) - 44px);left:50%;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--p1-surface,#FCFCFC);color:var(--p1-muted,#626262);box-shadow:0 4px 16px rgba(0,0,0,.28);transform:translate(-50%,var(--p1-pull,0px));pointer-events:none}
+.p1-pull[hidden]{display:none}
+.p1-pull svg{width:22px;height:22px;transform:rotate(var(--p1-turn,0deg))}
+.p1-pull[data-armed]{background:var(--p1-accent,#91A18D);color:var(--p1-on-accent,#1F241E)}
+.p1-pull[data-refreshing] svg{animation:p1-pull-spin .8s linear infinite}
+.p1-visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+/* 3. Bottom sheet (the ⋯ menu on phones): grip, name, choices in soft cards, the page behind dimmed.
+   Put .p1-sheet on a <dialog> (opened with showModal) or on a fixed panel with a .p1-sheet-backdrop behind it. */
+.p1-sheet,dialog.p1-sheet{position:fixed;inset:auto 0 0 0;top:auto;left:0;margin:0;width:100%;max-width:none;max-height:85dvh;overflow:auto;overscroll-behavior:contain;
+  display:flex;flex-direction:column;gap:0;box-sizing:border-box;padding:0 16px calc(16px + env(safe-area-inset-bottom));
+  border:0;border-radius:20px 20px 0 0;background:var(--p1-surface,#FCFCFC);color:var(--p1-ink,#202020);box-shadow:0 -8px 32px rgba(0,0,0,.22);
+  transition:transform .2s ease;animation:p1-sheet-up .22s ease-out}
+dialog.p1-sheet:not([open]){display:none}
+dialog.p1-sheet::backdrop,.p1-sheet-backdrop{background:rgba(0,0,0,.42)}
+.p1-sheet-backdrop{position:fixed;inset:0;z-index:5099;animation:p1-sheet-fade .2s ease-out}
+/* The grip stays at the top while a long sheet scrolls, so it can always be dragged down. */
+.p1-sheet-grip{position:sticky;top:0;z-index:1;display:grid;place-items:center;flex:none;height:28px;margin:0 -16px;background:inherit;touch-action:none;cursor:grab}
+.p1-sheet-grip span{width:40px;height:4px;border-radius:2px;background:var(--p1-line,#DEDEDE)}
+.p1-sheet-title{flex:none;touch-action:none;margin:0 4px 4px;overflow:hidden;font-size:16px;font-weight:650;white-space:nowrap;text-overflow:ellipsis}
+/* Each group is one soft card; its label sits inside the card, in sentence case. */
+.p1-sheet-group{flex:none;margin:12px 0 0;padding:4px;border-radius:14px;background:var(--p1-inset,#F6F6F6)}
+.p1-sheet-title+.p1-sheet-group{margin-top:4px}
+.p1-sheet-label{margin:8px 10px 4px;color:var(--p1-muted,#626262);font-size:13px;font-weight:650;text-transform:none;letter-spacing:0}
+/* Rows only grow inside a sheet: a product that reuses the groups in its desktop drop-down keeps its own row size. */
+.p1-sheet .p1-sheet-group>:is(a,button){min-height:48px;border-radius:10px;font-size:16px}
+@keyframes p1-sheet-up{from{transform:translateY(100%)}to{transform:none}}
+@keyframes p1-sheet-fade{from{opacity:0}to{opacity:1}}
+@keyframes p1-pull-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){[data-p1-top-slide],.p1-sheet,.p1-sheet-backdrop{transition:none;animation:none}.p1-pull[data-refreshing] svg{animation-duration:2s}}
