@@ -31,9 +31,11 @@ export const bigPicture = () => [...document.querySelectorAll("video, canvas, if
   const box = node.getBoundingClientRect();
   return box.width * box.height > window.innerWidth * window.innerHeight * 0.35 && box.bottom > 0 && box.top < window.innerHeight;
 });
-/** Sound or a call is going, or something is typed: a full reload would stop it or lose it. */
+/** Sound or a call is going, or something is typed: a full reload would stop it or lose it. A field only counts when
+    people can see it (not in a closed dialog or a hidden part); color pickers always hold a value, so they never count. */
+const TYPED = "textarea, input:not([type=search]):not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color])";
 export const wouldLoseSomething = () => [...document.querySelectorAll("audio, video")].some((media) => !media.paused || media.srcObject)
-  || [...document.querySelectorAll("textarea, input:not([type=search]):not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range])")].some((field) => field.value.trim());
+  || [...document.querySelectorAll(TYPED)].some((field) => field.value.trim() && visible(field) && !field.closest("dialog:not([open]), [hidden]"));
 /** Something is open over the page (a menu, a sheet, a dialog). */
 export const overlayOpen = () => Boolean(document.querySelector("dialog[open], .p1-sheet-backdrop, [data-p1-overlay]"));
 
@@ -128,6 +130,7 @@ export function pullRefresh({ refresh, blocked: own = () => false } = {}) {
     if (target.closest(NO_PULL) || bigPicture() || overlayOpen() || document.fullscreenElement) return true;
     if ((document.scrollingElement?.scrollTop || 0) > 0) return true;
     if (own(target)) return true;
+    if (!refresh && wouldLoseSomething()) return true;   // a full reload would lose it: never arm a pull that cannot refresh
     for (let node = target; node && node !== document.body; node = node.parentElement) {
       if (swipeFeed(node)) return true;
       const touch = getComputedStyle(node).touchAction;   // drag, draw, pinch or sideways-swipe surfaces own their touches

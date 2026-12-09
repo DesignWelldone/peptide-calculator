@@ -3728,10 +3728,10 @@ function applyTheme(theme, persist){
   document.documentElement.style.colorScheme = next;
   const meta = q('themeColorMeta');
   if(meta) meta.setAttribute('content', next === 'light' ? '#FFFFFF' : '#080808');
-  syncThemeControls(next);
   if(persist){
     try { localStorage.setItem(VT_THEME_KEY, next); } catch(e) {}
   }
+  syncThemeControls(next);   // after saving: the highlight reads the saved choice (team #169 walk)
 }
 function setTheme(theme){
   if(theme === 'system'){
@@ -6086,8 +6086,8 @@ async function eraseAllLocalData(){
 import { slideAwayTop, pullRefresh, sheetDrag } from './paper-one-gestures.js?v=14.6.0';
 const options = document.getElementById('vialOptions');
 slideAwayTop({ header: document.querySelector('.vialChrome'), skip: () => document.body.classList.contains('boardMode') || options.matches(':popover-open') });
-// A hard pull at the top redraws the page from what is saved on this phone (nothing is sent anywhere).
-pullRefresh({ refresh: () => showView(currentView, { replace: true }) });
+// A hard pull at the top redraws the page from what is saved on this phone (nothing is sent anywhere). Not on the status board.
+pullRefresh({ refresh: () => showView(currentView, { replace: true }), blocked: () => document.body.classList.contains('boardMode') || currentView === 'board' });
 sheetDrag(options, [options.querySelector('.p1-sheet-grip'), options.querySelector('.vialOptionsTitle')], () => { if (options.classList.contains('p1-sheet')) closeVialOptions(); });
 </script>
 </body>
