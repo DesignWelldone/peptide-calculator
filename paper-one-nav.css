@@ -1,0 +1,36 @@
+/* Paper One menu position look v1.2.0 - GENERATED copy of DesignWelldone/paper-one nav.css. Edit the kit, not this file. */
+/* Menu position, the side rail (team #185 look, built once in team #194; STYLE.md section 2).
+   A product puts class "p1-navbar" on its own bottom bar (buttons and links as direct children: icon + label), and the
+   rail shows when html[data-nav="side"] (set by nav.js). Bottom stays exactly as the product draws it.
+   The product sets, once, in its own colors:
+     --p1-nav-bg    rail background      --p1-nav-line  the line on its right
+     --p1-nav-on    selected tile        --p1-nav-hover tile under the pointer
+     --p1-rail-top  where the rail starts (below a full-width title row, layout C); 0 when the page has none
+   and gives its page room with padding-left: var(--p1-rail-space) wherever the bar is showing. */
+html[data-nav="side"]{--p1-rail-w:80px;--p1-rail-space:calc(var(--p1-rail-w) + env(safe-area-inset-left,0px))}
+html[data-nav="side"] .p1-navbar:not(#p1-x){position:fixed;inset:var(--p1-rail-top,0px) auto 0 0;transform:none;width:var(--p1-rail-space);height:auto;
+  display:flex;flex-direction:column;gap:8px;grid-template-columns:none;box-sizing:border-box;
+  padding:8px 6px calc(env(safe-area-inset-bottom,0px) + 8px) calc(6px + env(safe-area-inset-left,0px));
+  border:0;border-right:1px solid var(--p1-nav-line,var(--p1-line,#0002));border-radius:0;box-shadow:none;
+  background:var(--p1-nav-bg,var(--p1-surface,#fff));overflow-y:auto;scrollbar-width:none}
+html[data-nav="side"] .p1-navbar::-webkit-scrollbar{display:none}
+html[data-nav="side"] .p1-navbar:not(#p1-x)>:is(a,button){flex:1 1 0;width:100%;min-width:0;height:auto;min-height:44px;max-height:58px;margin:0;padding:4px 0;border-radius:12px;gap:4px}
+html[data-nav="side"] .p1-navbar>:is(a,button) :is(span,.l){font-size:11px;letter-spacing:-.01em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* the selected place: a solid soft tile, no bar line */
+html[data-nav="side"] .p1-navbar:not(#p1-x)>:is([aria-current],.on){background:var(--p1-nav-on,var(--p1-accent-soft,#0001))!important}
+html[data-nav="side"] .p1-navbar>:is([aria-current],.on)::after{display:none!important}
+@media (hover:hover){html[data-nav="side"] .p1-navbar:not(#p1-x)>:is(a,button):not([aria-current],.on):hover{background:var(--p1-nav-hover,var(--p1-inset,#0000000d))!important}}
+/* a narrow window: icons only */
+@media (max-width:600px){html[data-nav="side"]{--p1-rail-w:56px}
+  html[data-nav="side"] .p1-navbar:not(#p1-x){padding-left:calc(4px + env(safe-area-inset-left,0px));padding-right:4px}
+  html[data-nav="side"] .p1-navbar:not(#p1-x)>:is(a,button){max-height:48px}
+  html[data-nav="side"] .p1-navbar>:is(a,button) :is(span,.l){display:none}}
+/* a phone held sideways is short: close up the gaps */
+@media (max-height:420px){html[data-nav="side"] .p1-navbar:not(#p1-x){gap:0;padding-top:2px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 2px)}}
+/* the launcher's Back tab (launcher-back.js pins it at left:0) moves to the rail's inner edge */
+html[data-nav="side"]:has(.p1-navbar) #dwd-launcher-back{left:var(--p1-rail-space)!important}
+/* the pull-refresh mark centers on the page, not on page + rail */
+html[data-nav="side"]:has(.p1-navbar) .p1-pull{left:calc(50% + var(--p1-rail-space) / 2)}
+/* wherever the product hides its bar (inside an item, players, game screens, call rooms) the rail hides with it:
+   the product's own hide rules already cover .p1-navbar; there the page drops its padding and puts the Back tab back at 0.
+   A page without a .p1-navbar is not touched at all, even with Side picked. */
