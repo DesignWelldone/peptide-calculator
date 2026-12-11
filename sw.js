@@ -1,14 +1,16 @@
-const CACHE_NAME = 'vialtrack-v14-6-0';
+const CACHE_NAME = 'vialtrack-v14-7-0';
 const APP_VERSION = '14.6.0';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.json',
-  './navigation.css?v=14.6.0',
-  './navigation.js?v=14.6.0',
-  './usage.js?v=14.6.0',
-  './paper-one-gestures.css?v=14.6.0',
-  './paper-one-gestures.js?v=14.6.0',
+  './navigation.css?v=14.7.0',
+  './navigation.js?v=14.7.0',
+  './usage.js?v=14.7.0',
+  './paper-one-gestures.css?v=14.7.0',
+  './paper-one-gestures.js?v=14.7.0',
+  './paper-one-nav.css?v=14.7.0',
+  './paper-one-nav.js?v=14.7.0',
   './version.json',
   './icons/paper-one/vial-light.svg',
   './icons/paper-one/vial-dark.svg',

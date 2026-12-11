@@ -37,9 +37,9 @@ html[data-theme] .vialChrome .header { display:flex; align-items:center; gap:12p
 .vialWordmark { color:var(--po-ink); font-size:24px; letter-spacing:-.8px; font-weight:750; text-decoration:none; margin-right:auto; }
 .vialIconButton { display:grid; place-items:center; flex:0 0 44px; width:44px; height:44px; padding:10px; color:var(--po-ink); background:transparent; border:0; border-radius:8px; cursor:pointer; }
 .vialIconButton svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
-.vialDestinations,.vialContext { display:flex; gap:22px; overflow-x:auto; scrollbar-width:none; padding:0 20px; background:var(--po-inset); }
-.vialDestinations button,.vialContext button { flex:0 0 auto; min-height:50px; padding:10px 0; border:0; border-bottom:3px solid transparent; border-radius:0; background:transparent; color:var(--po-muted); font:650 15px/1.3 inherit; font-family:inherit; font-size:15px; cursor:pointer; }
-.vialDestinations button[aria-current],.vialContext button[aria-current] { color:var(--po-ink); border-bottom-color:var(--po-accent-ring); }
+.vialContext { display:flex; gap:22px; overflow-x:auto; scrollbar-width:none; padding:0 20px; background:var(--po-inset); }
+.vialContext button { flex:0 0 auto; min-height:50px; padding:10px 0; border:0; border-bottom:3px solid transparent; border-radius:0; background:transparent; color:var(--po-muted); font:650 15px/1.3 inherit; font-family:inherit; font-size:15px; cursor:pointer; }
+.vialContext button[aria-current] { color:var(--po-ink); border-bottom-color:var(--po-accent-ring); }
 .vialContext { background:var(--po-canvas); border-top:1px solid var(--po-line); gap:24px; }
 .vialContext button { font-size:14px; min-height:46px; font-weight:500; }
 html[data-theme] #vialBackButton { position:static; }
@@ -57,24 +57,14 @@ html[data-theme] .moreStaticRow { padding:18px; gap:14px; }
 html[data-theme] .themeToggle { position:static; display:inline-flex; gap:4px; width:max-content; padding:4px; background:var(--po-inset); border:1px solid var(--po-line); border-radius:999px; }
 html[data-theme] .themeToggle button { min-height:40px; padding:8px 16px; border:0; border-radius:999px; color:var(--po-muted); background:transparent; }
 html[data-theme] .themeToggle button.active { background:var(--po-accent); color:var(--po-on-accent); }
-#vialNavigation { position:fixed; inset:0 auto 0 0; width:min(100%,420px); height:100dvh; max-width:100%; max-height:100dvh; padding:0; margin:0; border:0; border-right:1px solid var(--po-line); border-radius:0; background:var(--po-canvas); color:var(--po-ink); overscroll-behavior:contain; }
-#vialNavigation::backdrop { background:#0008; }
-body:has(#vialNavigation[open]) { overflow:hidden; }
-.vialMenuHead { position:sticky; top:0; display:flex; align-items:center; gap:8px; padding:12px 16px; border-bottom:1px solid var(--po-line); background:var(--po-canvas); z-index:1; }
-.vialMenuHead strong { flex:1; font-size:22px; }
-.vialMenuPage { padding:12px 20px; }
-.vialMenuPage[hidden],.vialIconButton[hidden] { display:none; }
-.vialMenuLabel { padding:10px 0; color:var(--po-muted); font-size:13px; }
-.vialMenuPage>button,.vialMenuPage>a { display:block; position:relative; width:100%; min-height:76px; padding:16px 28px 16px 0; border:0; border-bottom:1px solid var(--po-line); border-radius:0; background:transparent; color:var(--po-ink); text-align:left; text-decoration:none; font:650 18px/1.4 system-ui; cursor:pointer; }
-.vialMenuPage small { display:block; margin-top:4px; color:var(--po-muted); font:400 14px/1.5 system-ui; }
-.vialMenuPage button>span,.vialCompanyLink>span { position:absolute; right:0; top:24px; }
+.vialIconButton[hidden] { display:none; }
 .vialMenuFoot { padding:12px 20px 28px; color:var(--po-muted); font-size:13px; }
 html[data-theme] :is(button,a,input,select,textarea):focus-visible { outline:2px solid var(--po-accent-ring); outline-offset:3px; }
 html[data-theme] #installArea { margin:0; }
 html[data-theme] .footer { color:var(--po-muted); padding:20px 0; }
 body.boardMode .vialChrome { display:none; }
-@media(min-width:800px) { .vialChrome { margin:0 -20px; }.vialDestinations,.vialContext { gap:30px; }.vialMenuPage { padding-inline:24px; } }
-@media(max-width:360px) { html[data-theme] .container { padding-inline:16px; }.vialChrome { margin-inline:-16px; }.vialDestinations { gap:20px; padding-inline:16px; }.vialDestinations button { font-size:14px; } }
+@media(min-width:800px) { .vialChrome { margin:0 -20px; }.vialContext { gap:30px; } }
+@media(max-width:360px) { html[data-theme] .container { padding-inline:16px; }.vialChrome { margin-inline:-16px; } }
 html[data-theme] .themeToggle { background:var(--po-inset)!important; border-color:var(--po-line)!important; }
 html[data-theme] .themeToggle button { background:transparent!important; color:var(--po-muted)!important; box-shadow:none!important; }
 html[data-theme] .themeToggle button.active { background:var(--po-accent)!important; color:var(--po-on-accent)!important; }
@@ -84,11 +74,11 @@ html[data-theme] :is(.calc,.saveBtn:not(.secondarySave),.weightSaveBtn) { backgr
 html[data-theme] :is(.unitBtn.active,.syringe-choice.active,.tab.active) { background:var(--po-accent-soft)!important; color:var(--po-on-accent-soft)!important; border-color:var(--po-accent-border)!important; }
 
 /* Right-side overflow contains options, never another destination catalog. */
-#vialOptions { position:fixed; inset:auto; top:var(--options-top,76px); right:var(--options-right,16px); width:min(320px,calc(100vw - 24px)); max-height:calc(100dvh - var(--options-top,76px) - 12px); overflow-y:auto; margin:0; padding:18px; border:1px solid var(--po-line); border-radius:14px; background:var(--po-surface); color:var(--po-ink); box-shadow:0 10px 32px #0003; }
-#vialOptions h2 { margin:0 0 4px; color:var(--po-muted); font-size:13px; font-weight:600; }
-#vialOptions .vialOptionRows>button { display:block; width:100%; min-height:48px; padding:14px 0; border:0; border-bottom:1px solid var(--po-line); border-radius:0; color:var(--po-ink); background:transparent; text-align:left; font:500 15px/1.5 system-ui; cursor:pointer; }
-#vialOptions .vialOptionRows>button[hidden] { display:none; }
-#vialOptions .vialOptionRows>button:last-child { border-bottom:0; }
+:is(#vialOptions,#vialParts) { position:fixed; inset:auto; top:var(--options-top,76px); right:var(--options-right,16px); width:min(320px,calc(100vw - 24px)); max-height:calc(100dvh - var(--options-top,76px) - 12px); overflow-y:auto; margin:0; padding:18px; border:1px solid var(--po-line); border-radius:14px; background:var(--po-surface); color:var(--po-ink); box-shadow:0 10px 32px #0003; }
+:is(#vialOptions,#vialParts) h2 { margin:0 0 4px; color:var(--po-muted); font-size:13px; font-weight:600; }
+:is(#vialOptions,#vialParts) .vialOptionRows>button { display:block; width:100%; min-height:48px; padding:14px 0; border:0; border-bottom:1px solid var(--po-line); border-radius:0; color:var(--po-ink); background:transparent; text-align:left; font:500 15px/1.5 system-ui; cursor:pointer; }
+:is(#vialOptions,#vialParts) .vialOptionRows>button[hidden] { display:none; }
+:is(#vialOptions,#vialParts) .vialOptionRows>button:last-child { border-bottom:0; }
 .vialAppearanceShortcut { min-height:44px; width:max-content; padding:8px 14px; background:var(--po-inset); color:var(--po-ink); border:1px solid var(--po-line); border-radius:10px; font:inherit; cursor:pointer; }
 @media(max-width:360px) { html[data-theme] .vialChrome .header { gap:6px; padding-inline:12px; }.vialWordmark { font-size:22px; } }
 /* Retire legacy mobile padding that previously clipped the shared header. */
@@ -138,7 +128,7 @@ html[data-theme="light"] .warning :is(strong,p) {color:#805B00!important}
 html[data-theme] :is(.inputcard,.syringe-choice,.unitBtn) {transition:none}
 
 /* Team #169 (Look 4): ⋮ > Appearance = color theme + Main color, same look as Blob and Homebase (rounded-square chips). */
-#vialOptions .p1-sheet-grip { display:none; }
+:is(#vialOptions,#vialParts) .p1-sheet-grip { display:none; }
 .vialLook { display:grid; gap:8px; padding:12px 0 0; margin-top:4px; border-top:1px solid var(--po-line); }
 .vialLookLabel { color:var(--po-muted); font-size:13px; font-weight:650; }
 .vialLookLab { color:var(--po-muted); font-size:13px; }
@@ -150,16 +140,16 @@ html[data-theme] .vialChips.colors button { justify-content:flex-start; }
 html[data-theme] .vialChips button.on { background:var(--po-accent); color:var(--po-on-accent); font-weight:650; }
 .vialChips .dot { width:18px; height:18px; flex:none; border-radius:6px; }
 /* Phones: the kit bottom sheet (paper-one-gestures.css .p1-sheet), groups as soft cards. */
-#vialOptions.p1-sheet { inset:auto 0 0 0; top:auto; right:auto; width:100%; max-width:none; max-height:85dvh; padding:0 16px calc(16px + env(safe-area-inset-bottom)); border:0; border-radius:20px 20px 0 0; background:var(--po-surface); }
-#vialOptions.p1-sheet::backdrop { background:rgba(0,0,0,.42); }
-#vialOptions.p1-sheet:not(:popover-open) { display:none; }   /* the kit sheet is display:flex; a closed popover must still hide */
-#vialOptions.p1-sheet .p1-sheet-grip { display:grid; }
-#vialOptions.p1-sheet h2 { margin:0 4px 4px; color:var(--po-ink); font-size:16px; font-weight:650; touch-action:none; }
-#vialOptions.p1-sheet .vialOptionsGroup { margin:12px 0 0; padding:4px 12px; border:0; border-radius:14px; background:var(--po-inset); }
-#vialOptions.p1-sheet .vialOptionsTitle+.vialOptionsGroup { margin-top:4px; }
-#vialOptions.p1-sheet .vialLook { padding:10px 12px 12px; }
-#vialOptions.p1-sheet .vialChips button:not(.on) { background:var(--po-surface); }
-#vialOptions.p1-sheet .vialOptionRows>button { min-height:48px; font-size:16px; }
+:is(#vialOptions,#vialParts).p1-sheet { inset:auto 0 0 0; top:auto; right:auto; width:100%; max-width:none; max-height:85dvh; padding:0 16px calc(16px + env(safe-area-inset-bottom)); border:0; border-radius:20px 20px 0 0; background:var(--po-surface); }
+:is(#vialOptions,#vialParts).p1-sheet::backdrop { background:rgba(0,0,0,.42); }
+:is(#vialOptions,#vialParts).p1-sheet:not(:popover-open) { display:none; }   /* the kit sheet is display:flex; a closed popover must still hide */
+:is(#vialOptions,#vialParts).p1-sheet .p1-sheet-grip { display:grid; }
+:is(#vialOptions,#vialParts).p1-sheet h2 { margin:0 4px 4px; color:var(--po-ink); font-size:16px; font-weight:650; touch-action:none; }
+:is(#vialOptions,#vialParts).p1-sheet .vialOptionsGroup { margin:12px 0 0; padding:4px 12px; border:0; border-radius:14px; background:var(--po-inset); }
+:is(#vialOptions,#vialParts).p1-sheet .vialOptionsTitle+.vialOptionsGroup { margin-top:4px; }
+:is(#vialOptions,#vialParts).p1-sheet .vialLook { padding:10px 12px 12px; }
+:is(#vialOptions,#vialParts).p1-sheet .vialChips button:not(.on) { background:var(--po-surface); }
+:is(#vialOptions,#vialParts).p1-sheet .vialOptionRows>button { min-height:48px; font-size:16px; }
 
 /* paper-one-accents:start - Main color (team #169): every Paper One color as VialTrack's --po-* names. Generated from paper-one palette.json; default sky. */
 html[data-theme="light"][data-accent="sage"]{--po-accent:#91A18D;--po-on-accent:#1F241E;--po-accent-hover:#83947F;--po-on-accent-hover:#1F241E;--po-accent-text:#56644F;--po-accent-soft:#EFF2EE;--po-on-accent-soft:#56644F;--po-accent-ring:#7A8B76;--po-accent-border:#7A8B76}
@@ -187,3 +177,46 @@ html[data-theme="dark"][data-accent="cocoa"]{--po-accent:#B18F81;--po-on-accent:
 /* Kit gestures and sheets read --p1-* names. */
 html[data-theme]{--p1-canvas:var(--po-canvas);--p1-surface:var(--po-surface);--p1-inset:var(--po-inset);--p1-ink:var(--po-ink);--p1-muted:var(--po-muted);--p1-line:var(--po-line);--p1-accent:var(--po-accent);--p1-on-accent:var(--po-on-accent)}
 /* paper-one-accents:end */
+
+/* House menu (STYLE section 4, team #194): page icon + name + arrow at top left (the arrow lists the parts of Vials and
+   Tools), ⋮ at top right, the places in the bottom bar. Side (⋮ > Appearance > Menu position, vialtrack-nav) = the same
+   bar down the left edge: the rail look is the kit's paper-one-nav.css; layout C puts the mark above it. */
+:root { --vial-top:66px; --p1-rail-top:var(--vial-top); --p1-nav-bg:var(--po-canvas); --p1-nav-line:var(--po-line); --p1-nav-on:var(--po-accent-soft); --p1-nav-hover:var(--po-inset); }
+html[data-nav="side"] { --vial-top:72px; }
+html[data-theme] .vialChrome .header { gap:6px; min-height:var(--vial-top); padding:0 8px 0 16px; }
+.vialRailMark { display:none; }
+.vialPageIcon { display:grid; place-items:center; flex:none; width:28px; height:28px; margin-right:2px; color:var(--po-ink); }
+.vialPageIcon[hidden] { display:none; }
+.vialPageIcon svg,.vialDestinations svg,.vialChev { fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.vialPageIcon svg { width:26px; height:26px; }
+.vialPageTitle { flex:1; min-width:0; display:flex; align-items:center; padding:4px 0; border:0; background:none; color:var(--po-ink); text-align:left; cursor:pointer; font:inherit; }
+.vialPageTitle b { display:flex; align-items:center; gap:4px; min-width:0; font-size:26px; font-weight:650; line-height:1.1; letter-spacing:-.01em; }
+.vialPageTitle b span { min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.vialChev { width:20px; height:20px; flex:none; }
+.vialPageTitle.noParts { cursor:default; }
+.vialPageTitle.noParts .vialChev { display:none; }
+@media(max-width:420px) { .vialPageTitle b { font-size:22px; } }
+html[data-theme] #vialBackButton:not(.hidden)~.vialPageIcon { display:none; }
+/* the bottom bar */
+.vialDestinations { position:fixed; left:0; right:0; bottom:0; z-index:600; display:flex; justify-content:space-around; gap:2px; padding:6px 6px calc(6px + env(safe-area-inset-bottom)); background:var(--po-canvas); border-top:1px solid var(--po-line); }
+html[data-theme] .vialDestinations>button { flex:1 1 0; max-width:120px; min-width:0; height:56px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:0; border:0; border-radius:12px; background:transparent; color:var(--po-ink); font:inherit; cursor:pointer; }
+.vialDestinations svg { width:22px; height:22px; }
+.vialDestinations span { font-size:11px; line-height:1.1; white-space:nowrap; }
+html[data-theme] .vialDestinations>button[aria-current] { background:var(--po-accent-soft); }
+@media(hover:hover) { html[data-theme] .vialDestinations>button:not([aria-current]):hover { background:var(--po-inset); } }
+html[data-theme] body { padding-bottom:calc(72px + env(safe-area-inset-bottom)); }
+body.boardMode .vialDestinations { display:none; }
+html[data-theme] body.boardMode { padding-bottom:env(safe-area-inset-bottom); }
+/* Side: the page moves right of the rail, the top bar runs the full width with the mark in the corner */
+html[data-nav="side"] .vialDestinations:not(#p1-x) { justify-content:flex-start; border-top:0; }
+html[data-nav="side"][data-theme] body:not(.boardMode) { padding-left:var(--p1-rail-space); padding-bottom:0; }
+html[data-nav="side"] body:not(.boardMode)::before { content:""; position:fixed; z-index:499; left:0; top:0; width:var(--p1-rail-space); height:var(--vial-top); background:var(--po-canvas); border-right:1px solid var(--po-line); box-sizing:border-box; }
+/* the mark sits in the corner above the rail (the page column stays centered as today) */
+html[data-nav="side"] body:not(.boardMode) .vialRailMark { display:block; position:fixed; z-index:601; top:calc((var(--vial-top) - 44px) / 2); left:calc((var(--p1-rail-space) - 44px) / 2); width:44px; height:44px; }
+html[data-nav="side"] .vialPageIcon { display:none; }
+/* the title's parts: the same panel as ⋮ (bottom sheet on phones), opened at the left on computers */
+#vialParts:not(.p1-sheet) { right:auto; left:var(--options-left,16px); }
+#vialParts .vialOptionRows>button small { display:block; margin-top:2px; color:var(--po-muted); font-size:13px; }
+#vialParts .vialOptionRows>button[aria-current] span { font-weight:650; }
+:is(#vialOptions,#vialParts) .vialOptionLink { display:flex; justify-content:space-between; min-height:48px; padding:14px 0; color:var(--po-ink); text-decoration:none; font:500 15px/1.5 system-ui; }
+#vialOptions .vialMenuFoot { margin:12px 0 0; padding:0 4px; color:var(--po-muted); font-size:13px; }
