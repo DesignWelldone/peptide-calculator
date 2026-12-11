@@ -1,5 +1,5 @@
 const CACHE_NAME = 'vialtrack-v14-7-0';
-const APP_VERSION = '14.6.0';
+const APP_VERSION = '14.7.0';
 const APP_SHELL = [
   './',
   './index.html',

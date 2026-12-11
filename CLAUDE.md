@@ -15,7 +15,7 @@ exports a backup. Vercel project name: `vial`.
 ## Layout
 
 No build step and no package.json: plain `index.html`, `navigation.js`/`.css`, `usage.js`, `sw.js`
-(service worker), `manifest.json`, icons. `version.json` holds the app version (currently 14.5.0).
+(service worker), `manifest.json`, icons. `version.json` holds the app version (currently 14.7.0).
 
 ## Making a release
 
