@@ -1,16 +1,16 @@
-const CACHE_NAME = 'vialtrack-v14-7-1';
-const APP_VERSION = '14.7.1';
+const CACHE_NAME = 'vialtrack-v14-7-2';
+const APP_VERSION = '14.7.2';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.json',
-  './navigation.css?v=14.7.1',
-  './navigation.js?v=14.7.1',
-  './usage.js?v=14.7.1',
-  './paper-one-gestures.css?v=14.7.1',
-  './paper-one-gestures.js?v=14.7.1',
-  './paper-one-nav.css?v=14.7.1',
-  './paper-one-nav.js?v=14.7.1',
+  './navigation.css?v=14.7.2',
+  './navigation.js?v=14.7.2',
+  './usage.js?v=14.7.2',
+  './paper-one-gestures.css?v=14.7.2',
+  './paper-one-gestures.js?v=14.7.2',
+  './paper-one-nav.css?v=14.7.2',
+  './paper-one-nav.js?v=14.7.2',
   './version.json',
   './icons/paper-one/vial-light.svg',
   './icons/paper-one/vial-dark.svg',
@@ -43,6 +43,12 @@ self.addEventListener('message', event => {
   }
 });
 
+// Only the app's own page may become the saved offline copy, never an error page or another file.
+function isAppPage(address) {
+  const path = new URL(address).pathname, root = new URL('./', self.location).pathname;
+  return path === root || path === root + 'index.html';
+}
+
 self.addEventListener('fetch', event => {
   if(event.request.method !== 'GET') return;
 
@@ -50,8 +56,14 @@ self.addEventListener('fetch', event => {
     event.respondWith(
       fetch(event.request)
         .then(response => {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put('./index.html', copy));
+          if(!isAppPage(event.request.url)) return response;
+          if(response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put('./index.html', copy));
+            return response;
+          }
+          // The host answered with an error page: open the saved app instead.
+          if(response.status >= 400) return caches.match('./index.html').then(saved => saved || response);
           return response;
         })
         .catch(() => caches.match('./index.html'))
