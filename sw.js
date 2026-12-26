@@ -49,6 +49,19 @@ function isAppPage(address) {
   return path === root || path === root + 'index.html';
 }
 
+// Save it only when it is VialTrack at this worker's own version. A wifi sign-in page also answers "ok", and a newer
+// page would need files that may not be saved yet; the newer version saves its own page and files together.
+async function saveAppPage(response) {
+  try {
+    const text = await response.clone().text();
+    if(!text.includes('name="vialtrack-version" content="' + APP_VERSION + '"')) return;
+    const cache = await caches.open(CACHE_NAME);
+    await cache.put('./index.html', response);
+  } catch(err) {
+    // The copy saved earlier stays.
+  }
+}
+
 self.addEventListener('fetch', event => {
   if(event.request.method !== 'GET') return;
 
@@ -58,8 +71,7 @@ self.addEventListener('fetch', event => {
         .then(response => {
           if(!isAppPage(event.request.url)) return response;
           if(response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then(cache => cache.put('./index.html', copy));
+            event.waitUntil(saveAppPage(response.clone()));
             return response;
           }
           // The host answered with an error page: open the saved app instead.
