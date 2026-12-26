@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="./icons/paper-one/vial-180.png">
 
 <title>VialTrack</title>
-<meta name="vialtrack-version" content="14.7.1">
+<meta name="vialtrack-version" content="14.7.2">
 <meta name="description" content="Offline vial calculations, user-created protocols, inventory, history, and weight tracking.">
 <script>
 /* Menu position (team #194, ⋮ > Appearance), saved per device as vialtrack-nav: the kit's first-paint script. */
@@ -2943,9 +2943,9 @@ html[data-theme="light"] optgroup {
 }
 
 </style>
-<link rel="stylesheet" href="./navigation.css?v=14.7.1">
-<link rel="stylesheet" href="./paper-one-gestures.css?v=14.7.1">
-<link rel="stylesheet" href="./paper-one-nav.css?v=14.7.1">
+<link rel="stylesheet" href="./navigation.css?v=14.7.2">
+<link rel="stylesheet" href="./paper-one-gestures.css?v=14.7.2">
+<link rel="stylesheet" href="./paper-one-nav.css?v=14.7.2">
 <style>#usagePanel .moreStaticRow select{justify-self:start;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--text);font:inherit}.usageStatus{margin:0;padding:0 14px 12px;color:var(--muted);font-size:.78rem}.usageStatus:empty{display:none}</style>
 </head>
 <body>
@@ -3423,13 +3423,13 @@ html[data-theme="light"] optgroup {
     <div class="moreGroup"><div class="moreGroupTitle">Appearance</div><div class="moreStaticRow"><span><strong>Color theme</strong><small>Choose how VialTrack looks on this device</small></span><button class="vialAppearanceShortcut" type="button" onclick="openVialOptions()">Change appearance</button></div></div>
     <div class="moreGroup"><div class="moreGroupTitle">Data & Backup</div>
       <button class="moreRow" type="button" onclick="exportHistory()"><span class="moreRowIcon"><svg class="appNavSvg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg></span><span><strong>Export Backup</strong><small>Save a copy of all VialTrack data</small></span><span class="moreChevron">›</span></button>
-      <button class="moreRow importMoreRow" type="button" onclick="q('vialBackupImport').click()"><span class="moreRowIcon"><svg class="appNavSvg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h14"/><circle cx="3" cy="6" r=".7"/><circle cx="3" cy="12" r=".7"/><circle cx="3" cy="18" r=".7"/></svg></span><span><strong>Import Backup</strong><small>Restore a VialTrack JSON backup</small></span><span class="moreChevron">›</span></button><input id="vialBackupImport" type="file" accept="application/json,.json" onchange="importHistoryFile(event)" hidden>
+      <button class="moreRow importMoreRow" type="button" onclick="q('vialBackupImport').click()"><span class="moreRowIcon"><svg class="appNavSvg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h14"/><circle cx="3" cy="6" r=".7"/><circle cx="3" cy="12" r=".7"/><circle cx="3" cy="18" r=".7"/></svg></span><span><strong>Import Backup</strong><small>Add what is missing from a backup. Nothing here is removed.</small></span><span class="moreChevron">›</span></button><input id="vialBackupImport" type="file" accept="application/json,.json" onchange="importHistoryFile(event)" hidden>
       <button class="moreRow dangerRow" type="button" onclick="eraseAllLocalData()"><span class="moreRowIcon eraseIcon">×</span><span><strong>Erase All Local Data</strong><small>Remove this device's VialTrack data</small></span><span class="moreChevron">›</span></button>
     </div>
     <div class="moreGroup"><div class="moreGroupTitle">About</div>
       <button class="moreRow supportRow" type="button" disabled aria-disabled="true"><span class="moreRowIcon">$</span><span><strong>Support VialTrack</strong><small>Contributions are not available yet</small></span><span class="moreChevron">›</span></button>
       <button class="moreRow" type="button" onclick="showView('usage')"><span class="moreRowIcon"><svg class="appNavSvg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span><strong>Your Usage</strong><small>Which screens you use, kept on this device</small></span><span class="moreChevron">›</span></button>
-      <div class="moreStaticRow"><span><strong>VialTrack</strong><small>Version 14.7.1</small></span></div>
+      <div class="moreStaticRow"><span><strong>VialTrack</strong><small>Version 14.7.2</small></span></div>
       <div class="moreStaticRow"><span><strong>Data</strong><small>Stored on this device unless you export it</small></span></div>
     </div>
   </section>
@@ -3941,6 +3941,7 @@ function calculateRecon(showAlerts=true,userSyringe=false){
   const vialAmt=val('vialAmount'),water=val('waterVolume'),dose=val('desiredDose');
   if(!validPositive(vialAmt)||!validPositive(water)||!validPositive(dose)){
     if(showAlerts) alert('Enter positive values for vial size, liquid volume, and target dose.');
+    q('reconResults').style.display='none';   // never leave the last answer beside a blank or zero input
     return;
   }
   const vialMcg=q('vialUnit').value==='mg'?vialAmt*1000:vialAmt;
@@ -3982,6 +3983,7 @@ function resetNasalVial(){
 function calculateNasalVial(showAlerts=true){
   const mass=val('nasalMass'),dose=val('nasalDose'),spray=val('nasalSprayVol');
   if(!validPositive(mass)||!validPositive(dose)||!validPositive(spray)){
+    q('nasalVialResult').style.display='none';q('nasalVialMetrics').classList.add('hidden');
     if(showAlerts)alert('Enter positive values for vial size, target dose, and spray volume.');return;
   }
   const massMcg=q('nasalMassUnit').value==='mg'?mass*1000:mass;
@@ -4007,6 +4009,7 @@ function resetBottle(){
 function calculateBottle(showAlerts=true){
   const mass=val('bottleMass'),bottleVol=val('bottleVolume'),sprayVol=val('bottleSprayVol'),sprays=Math.max(1,parseInt(q('spraysPerDose').value)||1);
   if(!validPositive(mass)||!validPositive(bottleVol)||!validPositive(sprayVol)){
+    q('bottleResult').style.display='none';q('bottleMetrics').classList.add('hidden');
     if(showAlerts)alert('Enter positive values for mass, bottle volume, and spray volume.');return;
   }
   const massMcg=q('bottleMassUnit').value==='mg'?mass*1000:mass;
@@ -4075,7 +4078,17 @@ function openVialDB(){
       if(!db.objectStoreNames.contains('protocols')){const s=db.createObjectStore('protocols',{keyPath:'id',autoIncrement:true});s.createIndex('status','status',{unique:false});s.createIndex('peptideName','peptideName',{unique:false});s.createIndex('createdAt','createdAt',{unique:false})}
       if(!db.objectStoreNames.contains('protocolActions')){const s=db.createObjectStore('protocolActions',{keyPath:'id',autoIncrement:true});s.createIndex('date','date',{unique:false});s.createIndex('protocolId','protocolId',{unique:false});s.createIndex('trackerLogId','trackerLogId',{unique:false});s.createIndex('createdAt','createdAt',{unique:false})}
     };
-    req.onsuccess = () => resolve(req.result);
+    req.onsuccess = () => {
+      const db = req.result;
+      // Another tab is erasing or upgrading: let go of the records so it can finish. The next read opens them again.
+      // After an erase (no new version) this tab starts over, so an open form here can't save an old entry back.
+      db.onversionchange = e => {
+        db.close();
+        if(e.newVersion === null){ vtDbPromise = new Promise(()=>{}); location.reload(); }
+        else vtDbPromise = null;
+      };
+      resolve(db);
+    };
     req.onerror = () => reject(req.error);
   });
   return vtDbPromise;
@@ -4346,7 +4359,7 @@ async function exportHistory(){
   try{ protocols=await getAllProtocols(); protocolActions=await getAllProtocolActions(); }catch(e){}
   const payload = {
     app:'VialTrack',
-    version:'14.7.1',
+    version:'14.7.2',
     exportedAt:new Date().toISOString(),
     reconstitutions:records,
     stockInventory,
@@ -4368,109 +4381,133 @@ async function exportHistory(){
   setTimeout(()=>URL.revokeObjectURL(url), 1500);
 }
 
+// Is this record from the backup already on this device? Its saved time (createdAt) survives edits, exports and restores,
+// ids do not. When several records share one saved time, only an exact copy counts, so none is ever left out by mistake.
+function backupRecordMatcher(existing,fileRecords,linkFields){
+  const skip=new Set(['id','createdAt','updatedAt',...linkFields]);
+  const content=r=>JSON.stringify(Object.keys(r).filter(k=>!skip.has(k)&&r[k]!=null).sort().map(k=>[k,r[k]]));
+  const inFile=new Map();
+  fileRecords.forEach(r=>inFile.set(r.createdAt,(inFile.get(r.createdAt)||0)+1));
+  const free=new Set(existing);
+  return raw=>{
+    const same=[...free].filter(r=>raw.createdAt?r.createdAt===raw.createdAt:content(r)===content(raw));
+    const hit=same.find(r=>content(r)===content(raw))||(raw.createdAt&&inFile.get(raw.createdAt)===1?same[0]:null);
+    if(hit)free.delete(hit);
+    return hit||null;
+  };
+}
+
+// Adds what the backup has and this device does not. Never changes or removes a record that is already here.
+// One transaction for everything: a failure part way leaves the device as it was.
+// With tryOnly it counts what would be added and then takes it all back.
+async function mergeBackup(sections,tryOnly=false){
+  const stores={history:VT_HISTORY_STORE,weights:VT_WEIGHT_STORE,stock:'stockInventory',vials:'activeVials',protocols:VT_PROTOCOL_STORE,logs:VT_TRACKER_STORE,actions:VT_PROTOCOL_ACTION_STORE};
+  const db=await openVialDB(),tx=db.transaction(Object.values(stores),'readwrite');
+  const finished=new Promise((resolve,reject)=>{tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Import stopped'));});
+  finished.catch(()=>{});
+  const ask=req=>new Promise((resolve,reject)=>{req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});
+  const added={},ids={};
+  let already=0;
+  const relink=(record,field,map,keepUnknown=false)=>{
+    if(!record[field])return;
+    if(map.has(Number(record[field])))record[field]=map.get(Number(record[field]));
+    else if(!keepUnknown)record[field]=null;
+  };
+  const addMissing=async(name,linkFields,prepare)=>{
+    const store=tx.objectStore(stores[name]),records=sections[name]||[],existing=await ask(store.getAll());
+    const find=backupRecordMatcher(existing,records,linkFields),map=ids[name]=new Map();
+    added[name]=0;
+    for(const raw of records){
+      const record={...raw},oldId=Number(raw.id||0),here=find(raw);
+      let id=here?.id;
+      if(here)already++;
+      else{
+        delete record.id;
+        const answer=prepare?prepare(record,existing):null;   // false = belongs to nothing in the file; a record = this device already has its own
+        if(answer===false)continue;
+        if(answer){id=answer.id;already++;}
+        else{
+          if(!record.createdAt)record.createdAt=new Date().toISOString();
+          id=await ask(store.add(record));
+          added[name]++;
+        }
+      }
+      if(oldId)map.set(oldId,id);
+    }
+  };
+  let onDevice=0;
+  try{
+    for(const name of Object.values(stores))onDevice+=await ask(tx.objectStore(name).count());
+    const dayAnswers=await ask(tx.objectStore(stores.actions).getAll());
+    await addMissing('history',[]);
+    await addMissing('weights',[]);
+    await addMissing('stock',[]);
+    await addMissing('vials',['historyId','sourceStockId'],v=>{relink(v,'historyId',ids.history);relink(v,'sourceStockId',ids.stock);});
+    await addMissing('protocols',['activeVialId'],p=>{relink(p,'activeVialId',ids.vials);});
+    // A protocol counts once a day (complete or skip), so the one already on this device stays and is not doubled.
+    const sameDay=(r,existing)=>existing.find(x=>r.protocolId&&Number(x.protocolId)===Number(r.protocolId)&&x.date===r.date);
+    await addMissing('logs',['activeVialId','protocolId'],(l,existing)=>{relink(l,'activeVialId',ids.vials,!ids.vials.size);relink(l,'protocolId',ids.protocols);
+      // Skipped (or completed) here for that day: that answer stays, so the backup's entry must not come back beside it.
+      return sameDay(l,existing)||(sameDay(l,dayAnswers)?{id:null}:null);});
+    await addMissing('actions',['protocolId','trackerLogId'],(a,existing)=>{
+      if(!ids.protocols.has(Number(a.protocolId)))return false;
+      relink(a,'protocolId',ids.protocols);relink(a,'trackerLogId',ids.logs);
+      if(!a.trackerLogId)a.trackerLogId=null;
+      return sameDay(a,existing);
+    });
+  }catch(err){
+    try{tx.abort();}catch(e){}
+    throw err;
+  }
+  if(tryOnly)tx.abort();
+  else await finished;
+  return {added,already,onDevice};
+}
+
 async function importHistoryFile(event){
   const file = event.target.files?.[0];
   if(!file) return;
+  let result, hasWeights = false;
   try{
-    const text = await file.text();
-    const data = JSON.parse(text);
-    const records = Array.isArray(data) ? data : data.reconstitutions;
-    if(!Array.isArray(records)) throw new Error('No reconstitutions array');
-
-    for(const raw of records){
-      const record = {...raw};
-      delete record.id;
-      if(!record.createdAt) record.createdAt = new Date().toISOString();
-      await addHistoryRecord(record);
+    const data = JSON.parse(await file.text());
+    const history = Array.isArray(data) ? data : data.reconstitutions;
+    if(!Array.isArray(history)) throw new Error('No reconstitutions array');
+    const section = name => Array.isArray(data[name]) ? data[name] : [];
+    const sections = {history,weights:section('weightLogs'),stock:section('stockInventory'),vials:section('activeVials'),
+      protocols:section('protocols'),logs:section('trackerLogs'),actions:section('protocolActions')};
+    // Check the whole file before anything is saved.
+    if(Object.values(sections).some(list=>list.some(r=>!r||typeof r!=='object'||Array.isArray(r)))) throw new Error('Damaged record');
+    // An entry deleted here looks the same as one this device never had, so say what will be added before adding it.
+    const plan = await mergeBackup(sections,true);
+    const count = Object.values(plan.added).reduce((sum,n)=>sum+n,0);
+    if(count && plan.onDevice && !confirm('This adds ' + count + ' record' + (count===1?'':'s') + ' from the backup that ' + (count===1?'is':'are') +
+      ' not on this device now, including anything you deleted since the backup was made. Import ' + (count===1?'it':'them') + '?')){
+      event.target.value = '';
+      return;
     }
-
-    const stockIdMap = new Map();
-    let importedWeights = 0;
-    if(Array.isArray(data.weightLogs)){
-      for(const raw of data.weightLogs){
-        const w = {...raw};
-        delete w.id;
-        if(!w.createdAt) w.createdAt = new Date().toISOString();
-        await addWeightLog(w);
-        importedWeights++;
-      }
-      localStorage.setItem(VT_WEIGHT_SEED_KEY,'done');
-    }
-
-    let importedStock = 0;
-    if(Array.isArray(data.stockInventory)){
-      for(const raw of data.stockInventory){
-        const stock = {...raw};
-        const oldStockId = Number(stock.id || 0);
-        delete stock.id;
-        if(!stock.createdAt) stock.createdAt = new Date().toISOString();
-        const newStockId = await addStockItem(stock);
-        if(oldStockId) stockIdMap.set(oldStockId,newStockId);
-        importedStock++;
-      }
-    }
-
-    const vialIdMap = new Map();
-    let importedVials = 0;
-    if(Array.isArray(data.activeVials)){
-      for(const raw of data.activeVials){
-        const vial = {...raw};
-        const oldId = Number(vial.id || 0);
-        delete vial.id;
-        if(vial.sourceStockId && stockIdMap.has(Number(vial.sourceStockId))){
-          vial.sourceStockId = stockIdMap.get(Number(vial.sourceStockId));
-        }else if(vial.sourceStockId){
-          vial.sourceStockId = null;
-        }
-        if(!vial.createdAt) vial.createdAt = new Date().toISOString();
-        const newId = await addActiveVial(vial);
-        if(oldId) vialIdMap.set(oldId,newId);
-        importedVials++;
-      }
-    }
-
-    const protocolIdMap=new Map();let importedProtocols=0;
-    if(Array.isArray(data.protocols))for(const raw of data.protocols){const p={...raw},old=+p.id;delete p.id;if(p.activeVialId&&vialIdMap.has(+p.activeVialId))p.activeVialId=vialIdMap.get(+p.activeVialId);else if(p.activeVialId)p.activeVialId=null;const id=await addProtocol(p);if(old)protocolIdMap.set(old,id);importedProtocols++}
-
-    let importedLogs = 0;
-    const trackerIdMap=new Map();
-    if(Array.isArray(data.trackerLogs)){
-      for(const raw of data.trackerLogs){
-        const log = {...raw};
-        const oldTrackerId=+log.id;
-        delete log.id;
-        if(log.activeVialId && vialIdMap.has(Number(log.activeVialId))){
-          log.activeVialId = vialIdMap.get(Number(log.activeVialId));
-        }else if(log.activeVialId && importedVials){
-          log.activeVialId = null;
-        }
-        if(log.protocolId&&protocolIdMap.has(+log.protocolId))log.protocolId=protocolIdMap.get(+log.protocolId);else if(log.protocolId)log.protocolId=null;
-        if(!log.createdAt) log.createdAt = new Date().toISOString();
-        const newTrackerId=await addTrackerLog(log);if(oldTrackerId)trackerIdMap.set(oldTrackerId,newTrackerId);
-        importedLogs++;
-      }
-    }
-    let importedProtocolActions=0;
-    if(Array.isArray(data.protocolActions))for(const raw of data.protocolActions){const a={...raw};delete a.id;if(!protocolIdMap.has(+a.protocolId))continue;a.protocolId=protocolIdMap.get(+a.protocolId);a.trackerLogId=trackerIdMap.get(+a.trackerLogId)||null;await addProtocolAction(a);importedProtocolActions++}
-
+    result = await mergeBackup(sections);
+    hasWeights = Array.isArray(data.weightLogs);
+  }catch(err){
     event.target.value = '';
+    alert('That file could not be imported as VialTrack history. Nothing on this device was changed.');
+    return;
+  }
+  // The records are saved from here on. Nothing below may turn that into "could not be imported".
+  event.target.value = '';
+  if(hasWeights){ try{ localStorage.setItem(VT_WEIGHT_SEED_KEY,'done'); }catch(err){} }
+  try{
     await renderHistory();
     await updateHomeWeekEntryCount();
     await updateHomeActiveVialCount();
     await updateHomeStockVialCount();
     await renderProtocols();
     await refreshHomeDashboard();
-    alert(records.length + ' reconstitution record' + (records.length===1?'':'s') +
-      (importedStock ? ', ' + importedStock + ' stock item' + (importedStock===1?'':'s') : '') +
-      (importedVials ? ', ' + importedVials + ' active vial' + (importedVials===1?'':'s') : '') +
-      (importedLogs ? ', ' + importedLogs + ' tracker entr' + (importedLogs===1?'y':'ies') : '') +
-      (importedProtocols ? ', ' + importedProtocols + ' protocol' + (importedProtocols===1?'':'s') : '') +
-      (importedProtocolActions ? ', and ' + importedProtocolActions + ' protocol action' + (importedProtocolActions===1?'':'s') : '') +
-      ' imported.');
-  }catch(err){
-    event.target.value = '';
-    alert('That file could not be imported as VialTrack history.');
-  }
+  }catch(err){}
+  const names = {history:['reconstitution record','reconstitution records'],stock:['stock item','stock items'],vials:['active vial','active vials'],
+    logs:['tracker entry','tracker entries'],weights:['weight entry','weight entries'],protocols:['protocol','protocols'],actions:['protocol action','protocol actions']};
+  const parts = Object.keys(names).filter(k=>result.added[k]).map(k=>result.added[k] + ' ' + names[k][result.added[k]===1?0:1]);
+  alert((parts.length ? 'Added from the backup: ' + parts.join(', ') + '.' : 'Nothing was added.') +
+    (result.already ? ' ' + result.already + ' already on this device ' + (result.already===1?'was':'were') + ' left as ' + (result.already===1?'it was.':'they were.') : ''));
 }
 
 window.addEventListener('DOMContentLoaded', ()=>{
@@ -4648,7 +4685,8 @@ async function saveManualActiveVial(){
 async function activateHistoryRecord(historyId,openInventory=false,sourceStockId=null){
   const h=await getHistoryRecord(historyId); if(!h){alert('That reconstitution record could not be found.');return;}
   const all=await getAllActiveVials();
-  const existing=all.find(v=>Number(v.historyId)===Number(historyId)&&v.status==='active');
+  // The number alone is not proof: a vial restored from a backup can carry another record's old number. A vial made from this record also has its date.
+  const existing=all.find(v=>Number(v.historyId)===Number(historyId)&&v.status==='active'&&(!h.createdAt||!v.reconstitutedAt||v.reconstitutedAt===h.createdAt));
   if(existing){if(openInventory){showView('inventory');setTimeout(()=>document.getElementById('vial-'+existing.id)?.scrollIntoView({behavior:'auto',block:'center'}),100);}return existing.id;}
   const totalMcg=amountToMcg(h.vialAmount,h.vialUnit);
   const id=await addActiveVial({historyId:Number(historyId),peptideName:h.peptideName||'Unnamed vial',notes:h.notes||'',createdAt:new Date().toISOString(),reconstitutedAt:h.createdAt||new Date().toISOString(),vialAmount:Number(h.vialAmount)||0,vialUnit:h.vialUnit||'mg',totalMcg,waterVolumeMl:Number(h.waterVolumeMl)||0,concentrationMcgMl:Number(h.concentrationMcgMl)||0,status:'active',sourceStockId:sourceStockId?Number(sourceStockId):null});
@@ -4719,9 +4757,12 @@ async function renderInventory(){
 
 async function populateTrackerActiveVials(selectedId=null){
   const select=q('trackerActiveVialId');if(!select)return;let vials=[],usage=new Map();
-  try{vials=(await getAllActiveVials()).filter(v=>v.status==='active');usage=await vialUsageMap();}catch(e){}
+  try{vials=await getAllActiveVials();usage=await vialUsageMap();}catch(e){}
   const current=selectedId!==null?String(selectedId||''):String(select.value||'');
-  select.innerHTML='<option value="">Not linked to a vial</option>'+vials.map(v=>{const remaining=(Number(v.totalMcg)||0)-(usage.get(Number(v.id))||0);return `<option value="${Number(v.id)}">${escHtml(v.peptideName)} · ${mcgDisplay(remaining)} remaining</option>`}).join('');
+  // An entry being edited keeps its vial even after that vial is archived. New entries only offer active vials.
+  const keep=selectedId!==null||q('trackerEditingId')?.value?current:'';
+  vials=vials.filter(v=>v.status==='active'||String(v.id)===keep);
+  select.innerHTML='<option value="">Not linked to a vial</option>'+vials.map(v=>{const remaining=(Number(v.totalMcg)||0)-(usage.get(Number(v.id))||0);return `<option value="${Number(v.id)}">${escHtml(v.peptideName)} · ${mcgDisplay(remaining)} remaining${v.status==='active'?'':' · archived'}</option>`}).join('');
   if(Array.from(select.options).some(o=>o.value===current))select.value=current;trackerVialChanged(false);
 }
 async function trackerVialChanged(updateName=true){
@@ -4731,6 +4772,7 @@ async function trackerVialChanged(updateName=true){
   if(updateName&&q('trackerPeptideName'))q('trackerPeptideName').value=vial.peptideName||'';if(hint)hint.textContent='Calculated remaining before this entry: '+mcgDisplay(remaining);
 }
 async function logFromVial(id){
+  q('trackerSelectedDate').value=localDateString();   // Log Use means today, whatever day Track was left on
   showView('tracker');await prepareTracker();await openTrackerComposer();await populateTrackerActiveVials(id);q('trackerActiveVialId').value=String(id);await trackerVialChanged(true);
 }
 window.addEventListener('DOMContentLoaded',()=>{updateHomeActiveVialCount();updateHomeStockVialCount();});
@@ -4911,6 +4953,7 @@ async function openTrackerComposer(id=null){
     await trackerVialChanged(false);
   }else{
     resetTrackerComposer();
+    await populateTrackerActiveVials('');
   }
 
   q('trackerComposer').scrollIntoView({behavior:'auto',block:'start'});
@@ -5239,12 +5282,38 @@ function closeProtocolComposer(){q('protocolComposer')?.classList.add('hidden')}
 async function saveProtocol(){const name=q('protocolPeptideName').value.trim(),amount=+q('protocolAmount').value,start=q('protocolStartDate').value,end=q('protocolEndDate').value||null,type=q('protocolScheduleType').value,weekdays=Array.from(document.querySelectorAll('[data-protocol-weekday]:checked')).map(i=>+i.dataset.protocolWeekday),interval=+q('protocolIntervalDays').value,cycle=q('protocolCycleEnabled').checked,on=+q('protocolOnDays').value,off=+q('protocolOffDays').value,id=+q('protocolEditingId').value;if(!name)return alert('Enter a peptide or protocol name.');if(!(amount>0))return alert('Enter your amount per entry.');if(!start)return alert('Choose a start date.');if(end&&end<start)return alert('The end date must be on or after the start date.');if(type==='weekdays'&&!weekdays.length)return alert('Choose at least one weekday.');if(type==='interval'&&interval<1)return alert('Enter a repeat interval of at least 1 day.');if(cycle&&(on<1||off<1))return alert('Enter valid on and rest days.');const old=id?await getProtocol(id):null,now=new Date().toISOString(),r={id:id||undefined,peptideName:name,amount,amountUnit:q('protocolAmountUnit').value,time:q('protocolTime').value,activeVialId:+q('protocolActiveVialId').value||null,scheduleType:type,weekdays,intervalDays:Math.max(1,interval||1),startDate:start,endDate:end,cycleEnabled:cycle,onDays:Math.max(1,on||1),offDays:Math.max(1,off||1),notes:q('protocolNotes').value.trim(),status:old?.status||'active',createdAt:old?.createdAt||now,updatedAt:now};if(id)await updateProtocol(r);else{delete r.id;await addProtocol(r)}closeProtocolComposer();await renderProtocols()}
 async function setProtocolStatus(id,status){const p=await getProtocol(id);if(!p)return;if(status==='ended'&&!confirm('End this protocol? Past tracker entries will stay in history.'))return;p.status=status;p.updatedAt=new Date().toISOString();await updateProtocol(p);await renderProtocols()}
 async function protocolInventoryCheck(p){if(!p.activeVialId)return true;const v=await getActiveVial(p.activeVialId);if(!v||v.status!=='active'){alert('This protocol is linked to an unavailable or archived vial. Edit it and choose an active vial.');return false}const u=await vialUsageMap(),rem=(+v.totalMcg||0)-(u.get(+v.id)||0);return amountToMcg(p.amount,p.amountUnit)<=rem+.0001||confirm(`This is larger than the calculated remaining amount (${mcgDisplay(rem)}). Save anyway?`)}
-async function completeProtocolToday(id){const p=await getProtocol(id),date=localDateString(),actions=await getAllProtocolActions(),old=actions.find(a=>+a.protocolId===+id&&a.date===date);if(!p||old?.status==='completed'||!(await protocolInventoryCheck(p)))return;const v=p.activeVialId?await getActiveVial(p.activeVialId):null,now=new Date().toISOString(),logId=await addTrackerLog({peptideName:p.peptideName,amount:p.amount,amountUnit:p.amountUnit,date,time:p.time||currentTimeString(),notes:p.notes,activeVialId:p.activeVialId,activeVialName:v?.peptideName||'',protocolId:+p.id,createdAt:now,updatedAt:now}),a={protocolId:+p.id,date,status:'completed',trackerLogId:+logId,createdAt:old?.createdAt||now,updatedAt:now};if(old){a.id=old.id;await updateProtocolAction(a)}else await addProtocolAction(a);await refreshAfterProtocolAction()}
-async function skipProtocolToday(id){const date=localDateString(),actions=await getAllProtocolActions();if(actions.some(a=>+a.protocolId===+id&&a.date===date))return;const now=new Date().toISOString();await addProtocolAction({protocolId:+id,date,status:'skipped',trackerLogId:null,createdAt:now,updatedAt:now});await refreshAfterProtocolAction()}
-async function undoProtocolAction(id){const a=(await getAllProtocolActions()).find(x=>+x.id===+id);if(a?.trackerLogId)await deleteTrackerLog(a.trackerLogId);if(a)await deleteProtocolAction(a.id);await refreshAfterProtocolAction()}
+async function completeProtocolToday(id){if(await newDayStopsTap())return;const p=await getProtocol(id),date=localDateString(),actions=await getAllProtocolActions(),old=actions.find(a=>+a.protocolId===+id&&a.date===date);if(!p||old?.status==='completed'||!(await protocolInventoryCheck(p)))return;const v=p.activeVialId?await getActiveVial(p.activeVialId):null,now=new Date().toISOString(),logId=await addTrackerLog({peptideName:p.peptideName,amount:p.amount,amountUnit:p.amountUnit,date,time:p.time||currentTimeString(),notes:p.notes,activeVialId:p.activeVialId,activeVialName:v?.peptideName||'',protocolId:+p.id,createdAt:now,updatedAt:now}),a={protocolId:+p.id,date,status:'completed',trackerLogId:+logId,createdAt:old?.createdAt||now,updatedAt:now};if(old){a.id=old.id;await updateProtocolAction(a)}else await addProtocolAction(a);await refreshAfterProtocolAction()}
+async function skipProtocolToday(id){if(await newDayStopsTap())return;const date=localDateString(),actions=await getAllProtocolActions();if(actions.some(a=>+a.protocolId===+id&&a.date===date))return;const now=new Date().toISOString();await addProtocolAction({protocolId:+id,date,status:'skipped',trackerLogId:null,createdAt:now,updatedAt:now});await refreshAfterProtocolAction()}
+async function undoProtocolAction(id){if(await newDayStopsTap())return;const a=(await getAllProtocolActions()).find(x=>+x.id===+id);if(a?.trackerLogId)await deleteTrackerLog(a.trackerLogId);if(a)await deleteProtocolAction(a.id);await refreshAfterProtocolAction()}
 async function refreshAfterProtocolAction(){await renderProtocols();await renderTracker();await populateTrackerActiveVials();await refreshHomeDashboard()}
 async function renderProtocols(){const ps=await getAllProtocols(),actions=await getAllProtocolActions(),date=localDateString(),due=ps.filter(p=>protocolIsScheduledOn(p,date)),map=new Map(actions.filter(a=>a.date===date).map(a=>[+a.protocolId,a])),done=due.filter(p=>map.get(+p.id)?.status==='completed').length,skip=due.filter(p=>map.get(+p.id)?.status==='skipped').length;q('protocolTodaySummary').textContent=due.length?`${due.length-done-skip} due · ${done} complete${skip?' · '+skip+' skipped':''}`:'No protocol items are scheduled today.';q('protocolTodayList').innerHTML=due.length?due.map(p=>{const a=map.get(+p.id),s=a?.status||'due';return `<article class="protocolCard ${s}"><div class="protocolCardTop"><div><div class="protocolName">${escHtml(p.peptideName)}</div><div class="protocolMeta">${escHtml(formatLogTime(p.time)||'Any time')}</div></div><div class="protocolDose">${fmtNumber(p.amount,3)} ${escHtml(p.amountUnit)}</div></div><span class="protocolStatus ${s}">${s}</span><div class="protocolActions">${s==='due'?`<button class="protocolActionBtn primary" onclick="completeProtocolToday(${+p.id})">Complete</button><button class="protocolActionBtn" onclick="skipProtocolToday(${+p.id})">Skip</button>`:`<button class="protocolActionBtn" onclick="undoProtocolAction(${+a.id})">Undo</button>`}</div></article>`}).join(''):'<div class="protocolEmpty">Nothing is due today.</div>';q('protocolList').innerHTML=ps.length?ps.map(p=>`<article class="protocolCard ${p.status}"><div class="protocolCardTop"><div><div class="protocolName">${escHtml(p.peptideName)}</div><div class="protocolMeta">${escHtml(protocolScheduleLabel(p))} · Starts ${escHtml(formatShortDate(p.startDate))}</div></div><div class="protocolDose">${fmtNumber(p.amount,3)} ${escHtml(p.amountUnit)}</div></div><span class="protocolStatus">${escHtml(p.status)}</span><div class="protocolActions"><button class="protocolActionBtn" onclick="openProtocolComposer(${+p.id})">Edit</button>${p.status==='active'?`<button class="protocolActionBtn warn" onclick="setProtocolStatus(${+p.id},'paused')">Pause</button><button class="protocolActionBtn" onclick="setProtocolStatus(${+p.id},'ended')">End</button>`:p.status==='paused'?`<button class="protocolActionBtn primary" onclick="setProtocolStatus(${+p.id},'active')">Resume</button>`:''}</div></article>`).join(''):'<div class="protocolEmpty">No protocols yet.</div>'}
 window.addEventListener('DOMContentLoaded',renderProtocols);
+
+// VialTrack can stay open for days. When the date changes, redraw everything that says "today".
+let vtDrawnDay=localDateString();
+async function refreshIfDayChanged(){
+  const today=localDateString();
+  if(today===vtDrawnDay)return false;
+  const picker=q('trackerSelectedDate');
+  if(picker&&(!picker.value||picker.value===vtDrawnDay))picker.value=today;   // a day the person picked on purpose stays; an open form is not touched
+  vtDrawnDay=today;
+  await renderProtocols();
+  await renderTracker();
+  await updateHomeWeekEntryCount();
+  await refreshHomeDashboard();
+  if(currentView==='board')await renderBoard();
+  return true;
+}
+async function newDayStopsTap(){
+  if(!await refreshIfDayChanged())return false;
+  alert('It is a new day, so the list now shows today. Your tap was not saved. Check the list and tap again.');
+  return true;
+}
+function checkForNewDay(){refreshIfDayChanged().catch(()=>{});}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkForNewDay();});
+window.addEventListener('pageshow',checkForNewDay);
+window.addEventListener('focus',checkForNewDay);
+setInterval(checkForNewDay,60*1000);
 </script>
 
 
@@ -5946,7 +6015,7 @@ async function renderBoard(){
 
 
 <script>
-const VIAL_APP_VERSION = '14.7.1';
+const VIAL_APP_VERSION = '14.7.2';
 let vialTrackRegistration = null;
 let vialTrackWaitingWorker = null;
 let vialTrackUpdateDismissed = false;
@@ -6082,15 +6151,20 @@ if('serviceWorker' in navigator && location.protocol !== 'file:') {
 async function eraseAllLocalData(){
   if(!confirm('Erase all VialTrack data stored on this device? Export a backup first if you may want it later.')) return;
   if(!confirm('This permanently removes local vials, logs, history, and weights from this device. Continue?')) return;
-  try{ if(vtDbPromise){ try{(await vtDbPromise).close()}catch(e){} } await new Promise((resolve,reject)=>{const r=indexedDB.deleteDatabase(VT_DB_NAME);r.onsuccess=resolve;r.onerror=()=>reject(r.error);r.onblocked=resolve;}); Object.keys(localStorage).filter(k=>k.toLowerCase().includes('vial')).forEach(k=>localStorage.removeItem(k)); location.reload(); }catch(e){alert('Could not erase local data. Close other VialTrack tabs and try again.')}
+  try{
+    if(vtDbPromise){ try{(await vtDbPromise).close()}catch(e){} }
+    vtDbPromise=new Promise(()=>{});   // nothing is read or saved here until the erase is done
+    // Blocked is not done: the browser keeps the erase waiting until the other tab closes, and only then is it finished.
+    await new Promise((resolve,reject)=>{const r=indexedDB.deleteDatabase(VT_DB_NAME);r.onsuccess=resolve;r.onerror=()=>reject(r.error);r.onblocked=()=>alert('Not erased yet. VialTrack is open in another tab or window. Close it, and the erase will finish here by itself.');});
+    Object.keys(localStorage).filter(k=>k.toLowerCase().includes('vial')).forEach(k=>localStorage.removeItem(k)); location.reload(); }catch(e){vtDbPromise=null;alert('Could not erase local data. Close other VialTrack tabs and try again.')}
 }
 </script>
-<script src="./usage.js?v=14.7.1"></script>
-<script src="./navigation.js?v=14.7.1"></script>
+<script src="./usage.js?v=14.7.2"></script>
+<script src="./navigation.js?v=14.7.2"></script>
 <script type="module">
 // Team #169 (Look 4): the house page touches from the paper-one kit, same as Blob and Homebase.
-import { slideAwayTop, pullRefresh, sheetDrag } from './paper-one-gestures.js?v=14.7.1';
-import { startNav } from './paper-one-nav.js?v=14.7.1';
+import { slideAwayTop, pullRefresh, sheetDrag } from './paper-one-gestures.js?v=14.7.2';
+import { startNav } from './paper-one-nav.js?v=14.7.2';
 const options = document.getElementById('vialOptions');
 const parts = document.getElementById('vialParts');
 // Team #194: Menu position (Auto / Bottom / Side), saved per device as vialtrack-nav. Side = the bar down the left edge.
