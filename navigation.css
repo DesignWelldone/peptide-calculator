@@ -220,3 +220,16 @@ html[data-nav="side"] .vialPageIcon { display:none; }
 #vialParts .vialOptionRows>button[aria-current] span { font-weight:650; }
 :is(#vialOptions,#vialParts) .vialOptionLink { display:flex; justify-content:space-between; min-height:48px; padding:14px 0; color:var(--po-ink); text-decoration:none; font:500 15px/1.5 system-ui; }
 #vialOptions .vialMenuFoot { margin:12px 0 0; padding:0 4px; color:var(--po-muted); font-size:13px; }
+
+/* Installed on an upright phone (v14.7.3): use the strips by the clock and the home line instead of leaving them empty.
+   The top row is 48 px and starts 6 px into the clock's margin: its buttons have that much air, so nothing meets the clock.
+   The bottom bar drops its own 6 px where the phone already leaves room. */
+@media (display-mode:standalone) and (max-width:600px) and (orientation:portrait) {
+  :root { --vial-top:48px; --vial-bar-pad:max(6px,env(safe-area-inset-bottom)); }
+  html[data-theme] body:not(.boardMode) { padding-top:max(0px,calc(env(safe-area-inset-top) - 6px)); padding-bottom:calc(66px + var(--vial-bar-pad)); }
+  html[data-theme] .vialChrome .header:not(#p1-x) { padding-block:2px!important; }
+  .vialDestinations { padding-bottom:var(--vial-bar-pad); }
+  /* iPhone only: the home line needs about half of its margin, so the buttons sit lower. Android keeps the whole margin,
+     because its Back / Home buttons can be there (STYLE section 4). */
+  @supports (-webkit-touch-callout:none) { :root { --vial-bar-pad:max(6px,calc(env(safe-area-inset-bottom) - 16px)); } }
+}

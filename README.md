@@ -2,6 +2,8 @@
 
 An offline-capable app for vial calculations, inventory, history, weight tracking, and a local status board. Personal records stay on the device unless the user exports a backup.
 
+Version 14.7.3 uses the space at the top and bottom of an installed phone screen: the page name sits closer to the clock, and on iPhone the bottom buttons sit closer to the home line, so more of the page shows. On Android the bottom buttons stay above the phone's own Back / Home bar.
+
 Version 14.7.2 fixes: the Today list and the Track date follow the calendar when the app stays open overnight; Log Use always starts on today; importing a backup only adds what is missing and never doubles, changes or removes what is already on the device, and it asks first because entries deleted since the backup come back; vials restored from a backup keep the right history link; editing an old entry keeps its archived vial; a calculator hides its last answer while an input is blank or zero; Erase All waits until other open VialTrack tabs are closed; and a host error page, a wifi sign-in page or a half-arrived update can no longer replace the saved offline app.
 
 Version 14.7.1 brings the house menu: a bottom bar (Home, Track, Vials, Weight, Tools) in place of the menu drawer, the page name at top left (its arrow lists the parts of Vials and Tools), Settings in ⋮ > Settings & backup, and ⋮ > Appearance > Menu position (Auto, Bottom or Side, saved on this device).
