@@ -1,0 +1,147 @@
+/* Team #486: VialTrack in the layout every product shares. Sizes come from the kit (paper-one-layout.css, made from paper-one
+   layout.json): change a number there, not here. Loaded last. Looks only: no records, no math. */
+:root { --slim-top:36px; --slim-button:40px; --slim-title:22px; --slim-row:var(--p1-control);
+  --slim-bar:calc(var(--p1-phone-row-gap) + var(--slim-row) + max(var(--p1-phone-edge),env(safe-area-inset-bottom,0px))); --slim-side:var(--p1-phone-side);
+  --slim-head:calc(max(var(--p1-phone-edge),env(safe-area-inset-top,0px)) + var(--slim-top) + var(--p1-phone-top-gap)); }
+html[data-theme] { --box:color-mix(in srgb,var(--po-ink) 6%,var(--po-canvas)); --inner:var(--po-canvas); --here:color-mix(in srgb,var(--po-accent) 45%,var(--po-canvas)); --soft:color-mix(in srgb,var(--po-ink) 9%,transparent); --vial-top:var(--slim-head)!important; }
+@media (max-width:600px) and (orientation:portrait) { :root { --slim-top:var(--p1-phone-top-row); --slim-button:36px; --slim-title:18px; --slim-row:var(--p1-phone-row); } }
+@media (max-height:520px) { :root { --slim-top:32px; --slim-title:20px; --slim-row:var(--p1-phone-row); } }
+
+/* 1. Page: full width, 12 at the sides, 10 between boxes. */
+html[data-theme] body:not(.boardMode) { padding-bottom:calc(var(--slim-bar) + 12px); }
+html[data-theme] body .container.container { max-width:none!important; width:auto; margin:0!important; padding:0 max(var(--slim-side),env(safe-area-inset-right,0px)) 0 max(var(--slim-side),env(safe-area-inset-left,0px))!important; gap:var(--p1-gap); }
+html[data-theme] .footer { padding:4px 0; }
+html[data-theme] .appView.appView { max-width:none; margin:0; padding:0; } html[data-theme] .appView:not(.hidden):not(:is(#panelRecon,#panelNasal)) { display:grid; grid-template-columns:minmax(0,1fr); gap:var(--p1-gap); align-content:start; }
+html[data-theme] .appView > * { margin:0!important; } html[data-theme] .appView > .hidden { display:none; }
+
+/* 2. Top row. */
+html[data-theme] .vialChrome { margin:0; border:0; }
+html[data-theme] .vialChrome .header.header { gap:8px; min-height:0; height:var(--slim-head); box-sizing:border-box; padding:max(var(--p1-phone-edge),env(safe-area-inset-top,0px)) 0 var(--p1-phone-top-gap)!important; }
+html[data-theme] .vialPageIcon { width:var(--p1-phone-top-picture); height:var(--p1-phone-top-picture); margin:0; border-radius:7px; background:var(--box); } .vialPageIcon.vialPageIcon svg { width:16px; height:16px; }
+html[data-theme] .vialPageTitle { padding:0; min-height:var(--slim-top); } html[data-theme] .vialPageTitle b { font-size:var(--slim-title); line-height:var(--slim-top); }
+html[data-theme] .vialPageTitle .vialChev { display:none; }
+html[data-theme] .vialChrome .vialIconButton:not(.hidden):not([hidden]) { position:relative; flex:0 0 var(--slim-button); width:var(--slim-button); height:var(--slim-top); min-height:0; padding:0; border-radius:9px; background:var(--box); } html[data-theme] .vialChrome .vialIconButton svg { width:18px; height:18px; }
+html[data-theme] .vialChrome .vialIconButton::after { content:""; position:absolute; inset:-8px -4px; }
+/* parts of Vials and Tools: one row of small boxes */
+html[data-theme] .vialContext:not(.hidden) { display:flex; gap:var(--p1-phone-row-between); padding:0 0 var(--p1-phone-top-gap); border:0; }
+html[data-theme] .vialContext button { flex:0 1 auto; min-height:34px; height:34px; padding:0 14px; border:0; border-radius:10px; background:var(--box); color:var(--po-ink); font-size:14px; }
+html[data-theme] .vialContext button[aria-current] { background:var(--here); font-weight:650; }
+
+/* 3. The places: a slim row at the bottom, one narrow box at the left of anything wider. */
+html[data-theme] .vialDestinations:not(#p1-x) { gap:var(--p1-phone-row-between); border:0; padding:var(--p1-phone-row-gap) max(var(--slim-side),env(safe-area-inset-right,0px)) max(var(--p1-phone-edge),env(safe-area-inset-bottom,0px)) max(var(--slim-side),env(safe-area-inset-left,0px)); }
+html[data-theme] .vialDestinations:not(#p1-x) > button { max-width:none; height:var(--slim-row); min-height:0; max-height:none; gap:2px; border-radius:var(--p1-phone-row-round); background:var(--box); }
+html[data-theme] .vialDestinations svg { width:18px; height:18px; } html[data-theme] .vialDestinations span { font-size:10.5px; line-height:1.2; }
+html[data-theme] .vialDestinations:not(#p1-x) > button[aria-current] { background:var(--here)!important; color:var(--po-ink); font-weight:650; }
+html[data-nav="side"] { --rail:calc(var(--p1-rail-edge) + 72px + var(--p1-rail-gap) + env(safe-area-inset-left,0px)); --p1-rail-space:var(--rail); --slim-bar:0px; }
+html[data-nav="side"][data-theme] body:not(.boardMode) .container.container { padding-left:0!important; }
+html[data-nav="side"][data-theme] .vialDestinations:not(#p1-x):not(#p1-y) { inset:var(--slim-head) auto auto calc(var(--p1-rail-edge) + env(safe-area-inset-left,0px)); flex-direction:column; gap:2px; width:72px; height:auto; padding:6px; border-radius:var(--p1-control-round); background:var(--box); }
+html[data-nav="side"][data-theme] .vialDestinations:not(#p1-x):not(#p1-y) > button { flex:none; width:100%; height:48px; border-radius:10px; background:transparent; }
+html[data-nav="side"][data-theme] .vialDestinations svg { width:20px; height:20px; } html[data-nav="side"][data-theme] .vialDestinations span { font-size:11px; }
+html[data-nav="side"][data-theme] body:not(.boardMode)::before { border:0; }
+html[data-nav="side"][data-theme] body:not(.boardMode) .vialRailMark { width:32px; height:32px; left:calc(var(--p1-rail-edge) + 20px + env(safe-area-inset-left,0px)); top:max(var(--p1-phone-edge),env(safe-area-inset-top,0px)); }
+html[data-nav="side"][data-theme] .vialPageIcon:not([hidden]) { display:grid; }
+
+/* 4. Page names are in the top row: the big cards that repeat them go, their buttons stay as one row. */
+html[data-theme] :is(.trackerHeader,.inventoryHeader,.boardHeader) { display:block; padding:0; border:0; background:none; }
+html[data-theme] :is(.trackerHeader,.inventoryHeader,.boardHeader) > div:first-child, html[data-theme] :is(.historyHeader,.simpleScreenHeader,.weightTopBar > div,.inventoryLegend) { display:none!important; }
+html[data-theme] :is(.trackerHeaderActions,.inventoryHeaderActions,.boardHeaderActions,.homePrimaryActions) { display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--p1-gap); width:100%; max-width:560px; margin:0; }
+html[data-theme] .weightTopBar { display:contents; } html[data-theme] .weightTopBar .roundAddBtn { display:none; }
+
+/* 5. Boxes: one plain soft fill, no lines, equal padding. */
+html[data-theme] :is(.moreGroup,.homeSection,.homeCompactStats button,.card,.historyCard,.vialCard,.stockCard,.protocolSection,.trackerSummaryCard,.logCard,.weightHeroCard,.weightTrendCard,.weightHistoryCard,.trackerComposer,.weightComposer,.boardMetric,.boardCard,.specs,.emptyState,.boardStatusBanner):not(#x) { padding:14px; border:0!important; border-radius:var(--p1-control-round); background:var(--box)!important; box-shadow:none; }
+html[data-theme] :is(.inputcard,.protocolCard,.vialRemainingBlock,.spec,.metric,.homeEntry,.homeVialMini,.boardVialRow,.boardStockRow,.boardRecentRow,.drawbox,.verify,.tips,.saveReconstitution,.summary,.recommend,.weightHistoryRow,.syringe-choice):not(#x) { padding:10px 12px; border:0!important; border-radius:12px; background:var(--inner)!important; box-shadow:none; }
+html[data-theme] :is(.vialStat,.stockStat,.historyStat):not(#x) { padding:0; border:0!important; background:none!important; }
+html[data-theme] :is(.vialStats,.stockStats,.historyMeta):not(#x) { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:10px 0; padding:0; border:0; background:none; }
+html[data-theme] :is(.dashLabel,.screenEyebrow,.vialRemainingLabel):not(#x) { display:none; }
+html[data-theme] :is(.label,.homeCompactStats span,.trackerSummaryCard span,.boardMetricLabel,.vialStat span,.stockStat span,.historyStat span,.mlabel,.spec small,.syringe-label,.moreGroupTitle,.sectiontitle):not(#x) { font-size:12.5px!important; font-weight:500; letter-spacing:0!important; text-transform:none!important; color:var(--po-muted)!important; }
+html[data-theme] :is(h3,.homeSection h3,.protocolSectionHeader h3,.boardCardHeader h3):not(#x) { margin:0; font-size:16px; line-height:1.3; }
+html[data-theme] :is(.vialName,.stockName,.historyName,.logPeptide,.protocolName):not(#x) { font-size:16px; line-height:1.3; color:var(--po-ink)!important; }
+html[data-theme] :is(.historyDose,.logAmount,.protocolDose,.vialRemainingValue,.homeEntryValue,.homeVialMiniRemaining,.weightTrendValue):not(#x) { color:var(--po-ink)!important; }
+html[data-theme] :is(.vialRemainingValue,.homeVialMiniRemaining):not(#x) { font-size:20px; line-height:1.3; margin:0; }
+html[data-theme] :is(.homeSectionHeader,.protocolSectionHeader,.boardCardHeader,.weightHistoryHeader):not(#x) { align-items:center; margin:0 0 10px; padding:0; }
+html[data-theme] :is(.vialProgressFill,.homeVialMiniProgress > div,.boardProgress > div,.boardActivityBar):not(#x) { background:var(--po-accent)!important; }
+html[data-theme] :is(.vialProgress,.homeVialMiniProgress,.boardProgress,.boardActivityBarTrack):not(#x) { background:var(--soft)!important; }
+
+/* 6. Grids: columns when there is room, 10 everywhere, nothing stretched. */
+html[data-theme] :is(.inventoryList,.historyList,.dayLog):not(.hidden):not(#x) { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr)); gap:var(--p1-gap); align-items:start; }
+html[data-theme] :is(.homeVialGrid,.homeList,.protocolTodayGrid,.protocolList,.boardVialList,.boardStockList,.boardRecentList,.weightHistoryList):not(#x) { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr)); gap:8px; }
+html[data-theme] .homeCompactStats:not(#x) { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--p1-gap); max-width:560px; }
+html[data-theme] .homeCompactStats button:not(#x) { display:grid; align-content:space-between; min-height:0; aspect-ratio:1.15; padding:10px 12px; text-align:left; } html[data-theme] .homeCompactStats strong { font-size:22px; line-height:1.1; }
+html[data-theme] .trackerSummary:not(#x) { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--p1-gap); max-width:560px; } html[data-theme] .trackerSummaryCard:not(#x) { display:grid; align-content:space-between; gap:8px; padding:12px; } html[data-theme] .trackerSummaryCard strong { font-size:18px; }
+html[data-theme] .boardMetricGrid:not(#x) { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:var(--p1-gap); max-width:840px; }
+html[data-theme] .boardGrid:not(#x) { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr)); gap:var(--p1-gap); align-items:start; } html[data-theme] .boardGrid > .boardCard { grid-column:auto; margin:0; }
+html[data-theme] .specgrid:not(#x) { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:8px; margin-top:10px; }
+
+/* 7. Controls: rounded squares, 44 to touch. */
+html[data-theme] :is(.homePrimaryBtn,.heroBtn,.boardActionButton,.vialActionBtn,.stockActionBtn,.historyActionBtn,.protocolActionBtn,.logActionBtn,.calc,.saveBtn,.homeTextBtn,.reset,.vialAppearanceShortcut,.weightEditBtn,.homeBoardButton,.todayBtn,.dateNavBtn):not(#x) { min-height:44px; padding:0 14px; border:0!important; border-radius:var(--p1-phone-row-round); font-size:14.5px; font-weight:600; box-shadow:none; }
+html[data-theme] :is(.homePrimaryBtn.secondary,.heroBtn:not(.primary),.boardActionButton:not(.primary),.vialActionBtn:not(.primary),.stockActionBtn:not(.primary),.historyActionBtn:not(.primary),.protocolActionBtn:not(.primary),.logActionBtn,.homeTextBtn,.reset,.vialAppearanceShortcut,.weightEditBtn,.homeBoardButton,.secondarySave,.todayBtn,.dateNavBtn):not(#x) { background:var(--soft)!important; color:var(--po-ink)!important; }
+html[data-theme] :is(.stockActionBtn.primary,.historyActionBtn.primary):not(#x) { background:var(--po-accent)!important; color:var(--po-on-accent)!important; }
+html[data-theme] :is(.vialActions,.stockActions,.historyCardActions,.protocolActions,.logActions):not(#x) { display:flex; flex-flow:row nowrap; gap:8px; margin:10px 0 0; } html[data-theme] :is(.vialActions,.stockActions,.historyCardActions,.protocolActions) > button:not(#x) { flex:1 1 auto; width:auto; }
+html[data-theme] :is(.viewToggle,.weightRangeTabs,.subtabs,.unitToggle):not(#x) { display:flex; gap:var(--p1-phone-row-between); width:auto; padding:0; border:0; border-radius:0; background:none; box-shadow:none; }
+html[data-theme] :is(.viewToggleBtn,.weightRangeBtn,.subtab,.unitBtn):not(#x) { flex:0 1 auto; min-height:34px; height:34px; padding:0 14px; border:0!important; border-radius:10px; background:var(--box)!important; color:var(--po-ink)!important; font-size:14px; font-weight:500; letter-spacing:0; box-shadow:none; }
+html[data-theme] :is(.viewToggleBtn,.weightRangeBtn,.subtab,.unitBtn).active:not(#x) { background:var(--here)!important; font-weight:650; }
+html[data-theme] :is(.inventoryControls,.trackerControls):not(#x) { display:flex; flex-wrap:wrap; align-items:center; gap:var(--p1-gap); padding:0; border:0; background:none; }
+html[data-theme] .dateControls:not(#x) { flex:1 1 300px; max-width:420px; gap:var(--p1-phone-row-between); } html[data-theme] .dateControls input { flex:1; min-height:44px; }
+html[data-theme] .historyToolbar:not(#x) { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:var(--p1-gap); max-width:560px; padding:0; border:0; background:none; }
+html[data-theme] .historyToolbar > * { min-height:44px; margin:0; border:0!important; border-radius:var(--p1-phone-row-round)!important; background:var(--box)!important; }
+
+/* 8. Calculators: one short line per value (name, number, unit choice). */
+html[data-theme] :is(#panelRecon,#panelNasal) .inputs:not(#x) { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:8px; margin:0 0 12px; }
+html[data-theme] :is(#panelRecon,#panelNasal) .inputs .inputcard:not(#x) { display:grid; grid-template-columns:84px minmax(0,1fr) auto; align-items:center; gap:0 8px; min-height:56px; padding:6px 12px; }
+html[data-theme] .inputs .label.label { margin:0; } html[data-theme] .inputs .inrow { gap:6px; } html[data-theme] .inputs .inrow input { width:100%; min-width:0; height:44px; padding:0 4px; background:none!important; font-size:22px; }
+html[data-theme] .inputs .inputcard:has(.unitToggle) .unitlabel { display:none; } html[data-theme] .inputs .hint { grid-column:1/-1; font-size:12px; }
+html[data-theme] .inputs .unitBtn:not(#x) { padding:0 10px; background:var(--soft)!important; font-size:12.5px; }
+html[data-theme] .sectionhead:not(#x) { align-items:center; margin:0 0 8px; } html[data-theme] .syringes:not(#x) { gap:8px; } html[data-theme] .syringe-choice.active:not(#x) { background:var(--here)!important; color:var(--po-ink)!important; }
+html[data-theme] .calc:not(#x) { width:100%; margin:12px 0 0; } html[data-theme] :is(.results,.metrics):not(#x) { gap:8px; }
+html[data-theme] .metrics:not(#x):not(.hidden) { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border:0; background:none; } html[data-theme] .metric .mval { font-size:18px; }
+html[data-theme] .specs :is(p,strong) { color:var(--po-muted)!important; font-size:13px; } html[data-theme] .spec strong:not(#x) { color:var(--po-ink)!important; font-size:15px; }
+
+/* 9. Weight, Home, Settings. */
+html[data-theme] .weightHeroCard:not(#x) .weightChart { height:170px; } html[data-theme] .weightCurrentValue:not(#x) { font-size:34px; line-height:1.1; letter-spacing:0; } html[data-theme] .weightCurrentUnit:not(#x) { color:var(--po-muted); }
+html[data-theme] .weightHistoryRow:not(#x) { align-items:center; } html[data-theme] .weightEditBtn:not(#x) { width:auto; height:44px; padding:0 12px; }
+html[data-theme] .simpleHomeHead:not(#x) { display:none; }
+html[data-theme] .moreGroup:not(#x) { padding:4px 14px; } html[data-theme] .moreGroupTitle:not(#x) { padding:10px 0 2px; border:0; background:none; }
+html[data-theme] :is(.moreRow,.moreStaticRow):not(#x) { min-height:56px; padding:10px 0; border:0!important; background:none; } html[data-theme] :is(.moreRow,.moreStaticRow) + :is(.moreRow,.moreStaticRow):not(#x) { border-top:1px solid var(--soft)!important; }
+html[data-theme] #installArea:has(> :not(.hidden):not(.iosInstallHelp)) { margin:0; } html[data-theme] .installButton:not(#x) { min-height:44px; border:0; border-radius:var(--p1-phone-row-round); background:var(--box); color:var(--po-ink); }
+@media (min-width:700px) {
+  html[data-theme] #homePanel:not(.hidden) { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; } html[data-theme] :is(.homePrimaryActions,.homeCompactStats) { grid-column:1/-1; }
+  html[data-theme] #trackerPanel:not(.hidden) { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; } html[data-theme] #trackerPanel > :not(.protocolSection) { grid-column:1/-1; }
+  html[data-theme] #weightPanel:not(.hidden) { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; } html[data-theme] #weightPanel > :not(.weightHeroCard):not(.weightTrendCard) { grid-column:1/-1; }
+  html[data-theme] :is(#morePanel,#usagePanel):not(.hidden) { grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); align-items:start; }
+}
+
+/* 10. Older rules that still won. */
+html[data-theme] body .container.container { align-content:start; } html[data-theme] .container > .appView { grid-column:1/-1; }
+html[data-theme] :is(.viewToggle,.weightRangeTabs,.subtabs,.trackerHeaderActions,.inventoryHeaderActions):not(#x):not(#y) { border:0!important; background:none!important; box-shadow:none!important; border-radius:0; overflow:visible; }
+html[data-theme] .weightRangeTabs:not(#x):not(#y) { justify-content:flex-start; } html[data-theme] .weightRangeBtn:not(#x) { width:auto; }
+html[data-theme] .inventoryControls:not(#x) .viewToggle { width:auto; margin:0; } html[data-theme] .unitToggle:not(#x) { margin:0; }
+html[data-theme] .stockQtyBadge:not(#x) { display:flex; align-items:baseline; gap:5px; min-width:0; padding:0; border:0; background:none; } html[data-theme] .stockQtyBadge:not(#x) strong { color:var(--po-ink)!important; font-size:18px; } html[data-theme] .stockQtyBadge:not(#x) span { margin:0; color:var(--po-muted)!important; font-size:12.5px; font-weight:500; text-transform:none; letter-spacing:0; }
+html[data-theme] :is(.vialActionBtn,.stockActionBtn,.historyActionBtn,.protocolActionBtn,.logActionBtn):not(#x) { padding:0 10px; white-space:nowrap; font-size:14px; }
+html[data-theme] #panelRecon .results:not(#x) { padding:0; margin:12px 0 0; border:0!important; background:none!important; box-shadow:none; } html[data-theme] .drawbox:not(#x) { padding:12px; } html[data-theme] :is(.drawval,.drawval small):not(#x) { color:var(--po-ink)!important; }
+html[data-theme] .drawlabel:not(#x) { font-size:12.5px; font-weight:500; letter-spacing:0; text-transform:none; color:var(--po-muted)!important; }
+html[data-theme] :is(.reset,.homeTextBtn):not(#x) { min-height:36px; height:36px; font-size:13.5px; position:relative; } html[data-theme] :is(.reset,.homeTextBtn):not(#x)::after { content:""; position:absolute; inset:-4px; }
+html[data-theme] :is(.sectiontitle,.reset):not(#x) { text-transform:lowercase!important; } html[data-theme] :is(.sectiontitle,.reset):not(#x)::first-letter { text-transform:uppercase; }
+html[data-theme] :is(#panelNasal .card,#panelRecon .card + *):not(#x) { margin-top:var(--p1-gap); } html[data-theme] .sidebar:not(#x) { padding:14px; border:0!important; border-radius:var(--p1-control-round); background:var(--box)!important; box-shadow:none; } html[data-theme] .sidebar :is(.warning,.conversion,.conversions,.quick,.box):not(#x) { border:0; }
+html[data-theme] :is(.weightChart,.weightMiniChart,.boardWeightChart) :is(polyline,path[stroke]) { stroke:var(--po-accent)!important; } html[data-theme] :is(.weightChart,.weightMiniChart,.boardWeightChart) :is(polygon,path:not([stroke])) { fill:color-mix(in srgb,var(--po-accent) 22%,transparent)!important; } html[data-theme] :is(.weightChart,.weightMiniChart,.boardWeightChart) circle { fill:var(--po-accent)!important; stroke:var(--po-canvas)!important; }
+html[data-theme] .protocolStatus:not(#x) { border:0; padding:3px 8px; border-radius:8px; background:var(--soft); font-size:12px; text-transform:none; letter-spacing:0; } html[data-theme] .protocolStatus:not(#x)::first-letter { text-transform:uppercase; } html[data-theme] .protocolStatus:not(#x) { display:inline-block; }
+html[data-theme] .moreGroup:not(#x) { padding:2px 14px 4px; } html[data-theme] .moreRowIcon { display:none; }
+@media (min-width:900px) { html[data-theme] :is(.homeSection .homeVialGrid):not(#x) { grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); } html[data-theme] .homePanel :is(.homePrimaryActions,.homeCompactStats):not(#x) { max-width:560px; } }
+html[data-theme] :is(.trackerHeader,.inventoryHeader,.boardHeader):not(#x):not(#y) { padding:0!important; border:0!important; background:none!important; box-shadow:none!important; border-radius:0; overflow:visible; }
+html[data-theme] :is(.vialActions,.stockActions,.historyCardActions,.protocolActions):not(#x) > button:not(#x):not(#y) { flex:1 1 auto; min-width:max-content; width:auto; }
+html[data-theme] #panelNasal#panelNasal > .card { margin-top:var(--p1-gap)!important; }
+html[data-theme] .weightRangeTabs:not(#x):not(#y) { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); max-width:560px; width:100%; }
+html[data-theme] :is(.viewToggleBtn,.weightRangeBtn,.subtab):not(#x):not(#y) { box-shadow:none!important; } html[data-theme] .subtab:not(.active):not(#x):not(#y) { background:var(--inner)!important; } html[data-theme] .subtab:not(#x):not(#y) { height:36px; }
+html[data-theme] .moreGroup:not(#x) .moreGroupTitle { padding:8px 0 0; line-height:1.3; min-height:0; } html[data-theme] .vialAppearanceShortcut:not(#x) { justify-self:start; }
+@media (min-width:700px) { html[data-theme] .moreStaticRow:not(#x):has(button,select) { display:flex; justify-content:space-between; align-items:center; gap:12px; } }
+@media (max-height:520px) { html[data-theme] .homeCompactStats:not(#x) button { aspect-ratio:1.3; } }
+@media (min-width:700px) {
+  html[data-theme] #homePanel:not(.hidden):not(#x):not(#y), html[data-theme] #trackerPanel:not(.hidden):not(#x):not(#y), html[data-theme] #weightPanel:not(.hidden):not(#x):not(#y), html[data-theme] #morePanel:not(.hidden):not(#x):not(#y), html[data-theme] #usagePanel:not(.hidden):not(#x):not(#y) { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; }
+  html[data-theme] #weightPanel:not(.hidden):not(#x):not(#y) { align-items:stretch; } html[data-theme] .weightTrendCard:not(#x) { display:grid; align-content:space-between; }
+}
+@media (min-width:700px) and (max-width:1000px) { html[data-theme] :is(.protocolTodayGrid,.protocolList,.homeVialGrid,.homeList):not(#x):not(#y) { grid-template-columns:minmax(0,1fr); } }
+html[data-theme] :is(.inventoryControls,.trackerControls):not(#x):not(#y) .viewToggle { flex:0 0 auto; width:auto; justify-content:flex-start; margin:0; padding:0!important; } html[data-theme] :is(.inventoryControls,.trackerControls):not(#x) { justify-content:flex-start; } html[data-theme] :is(.weightRangeTabs,.subtabs):not(#x):not(#y) { padding:0!important; margin:0!important; } html[data-theme] .subtabs:not(#x):not(#y) { margin:0 0 12px!important; }
+html[data-theme] .vialStatus:not(#x) { padding:3px 8px; border:0; border-radius:8px; background:var(--soft)!important; color:var(--po-ink)!important; font-size:12px; font-weight:600; letter-spacing:0; text-transform:capitalize; }
+html[data-theme] :is(.trackerComposer,.weightComposer):not(#x) .inputcard :is(input,select):not([type=checkbox]) { min-height:44px; padding:0 10px!important; border:0!important; border-radius:10px; background:var(--box)!important; font-size:16px; font-weight:500; } html[data-theme] :is(.trackerComposer,.weightComposer):not(#x) .unitToggle { margin-top:8px; } html[data-theme] .iconTextBtn:not(#x) { min-height:36px; border:0; border-radius:10px; background:var(--soft); color:var(--po-ink); }
+html[data-theme] .inputs .inputcard:not(:has(.unitToggle)) .inrow { grid-column:2/-1; }
+html[data-theme] :is(.inventoryControls,.trackerControls):not(#x):not(#y) { flex-direction:row; align-items:center; } html[data-theme] .vialAppearanceShortcut { white-space:nowrap; }
+@media (min-width:700px) { html[data-theme] #morePanel:not(#x) { grid-template-rows:auto 1fr; } html[data-theme] #morePanel:not(#x) > .moreGroup:nth-of-type(3) { grid-area:1/2/3/3; } }
