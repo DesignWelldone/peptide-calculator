@@ -44,7 +44,7 @@ html[data-nav="side"][data-theme] .vialPageIcon:not([hidden]) { display:grid; }
 
 /* 4. Page names are in the top row: the big cards that repeat them go, their buttons stay as one row. */
 html[data-theme] :is(.trackerHeader,.inventoryHeader,.boardHeader) { display:block; padding:0; border:0; background:none; }
-html[data-theme] :is(.trackerHeader,.inventoryHeader,.boardHeader) > div:first-child, html[data-theme] :is(.historyHeader,.simpleScreenHeader,.weightTopBar > div,.inventoryLegend) { display:none!important; }
+html[data-theme] :is(.trackerHeader,.inventoryHeader,.boardHeader) > div:first-child, html[data-theme] :is(.historyHeader,.simpleScreenHeader,.weightTopBar > div) { display:none!important; }
 html[data-theme] :is(.trackerHeaderActions,.inventoryHeaderActions,.boardHeaderActions,.homePrimaryActions) { display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--p1-gap); width:100%; max-width:560px; margin:0; }
 html[data-theme] .weightTopBar { display:contents; } html[data-theme] .weightTopBar .roundAddBtn { display:none; }
 
@@ -156,7 +156,7 @@ html[data-theme] :is(.vialContext button,.viewToggleBtn,.weightRangeBtn,.subtab,
 html[data-theme] { --warn:#e2a947; }
 html[data-theme] .boardStatusBanner.attention:not(#x):not(#y) { background:color-mix(in srgb,var(--warn) 24%,var(--po-canvas))!important; } html[data-theme] .boardStatusBanner.attention .boardStatusDot { background:var(--warn); }
 html[data-theme] .boardProgress.low > div:not(#x):not(#y), html[data-theme] .boardActivityDay.today .boardActivityBar:not(#x):not(#y) { background:var(--warn)!important; }
-html[data-theme] .protocolCard.completed:not(#x):not(#y) { background:var(--po-accent-soft)!important; } html[data-theme] .protocolCard.skipped:not(#x):not(#y) { background:color-mix(in srgb,var(--warn) 14%,var(--po-canvas))!important; opacity:1; } html[data-theme] .protocolCard.paused:not(#x) { opacity:.75; } html[data-theme] .vialCard.archived:not(#x) { opacity:.8; }
+html[data-theme] .protocolCard.completed:not(#x):not(#y) { background:var(--po-accent-soft)!important; } html[data-theme] .protocolCard.skipped:not(#x):not(#y) { background:color-mix(in srgb,var(--warn) 14%,var(--po-canvas))!important; opacity:1; } html[data-theme] :is(.protocolCard.paused,.vialCard.archived):not(#x) { opacity:1; }
 html[data-theme] .protocolStatus:is(.completed,.skipped):not(#x):not(#y) { color:var(--po-ink)!important; }
 html[data-theme] :is(.iconTextBtn,.vialDestinations > button) { position:relative; } html[data-theme] :is(.iconTextBtn,.vialDestinations > button)::after { content:""; position:absolute; inset:-4px 0; }
 html[data-theme] .boardMetricGrid:not(#x):not(#y) { grid-template-columns:repeat(2,minmax(0,1fr)); } @media (min-width:700px) { html[data-theme] .boardMetricGrid:not(#x):not(#y) { grid-template-columns:repeat(4,minmax(0,1fr)); } html[data-theme] #installArea { justify-content:flex-start; } }
@@ -175,3 +175,13 @@ html[data-nav="side"][data-theme] .vialDestinations:not(#p1-x):not(#p1-y) { max-
 html[data-theme] .unitBtn.active:not(#x):not(#y) { background:var(--po-accent)!important; color:var(--po-on-accent)!important; font-weight:700; }
 html[data-theme] .metrics:not(#x):not(#y):not(.hidden) { grid-template-columns:repeat(3,minmax(0,1fr))!important; }
 html[data-theme] .metric:not(#x):not(#y) { grid-column:auto!important; padding:10px 6px; } html[data-theme] .bigresult:not(#x) { padding:14px; border:0!important; border-radius:12px; background:var(--inner)!important; box-shadow:none; } html[data-theme] .bigresult :is(.rlabel,.rval,.runit):not(#x) { color:var(--po-ink)!important; } html[data-theme] .bigresult .rlabel:not(#x) { font-size:12.5px; font-weight:500; letter-spacing:0; text-transform:none; color:var(--po-muted)!important; }
+/* Words that say what a number means stay: when the board was worked out, which days, and "calculated". */
+html[data-theme] .boardHeader > div:first-child:not(#x):not(#y) { display:block!important; margin:0 0 8px; } html[data-theme] .boardHeader > div:first-child > :not(p) { display:none; } html[data-theme] .boardHeader p { margin:0; font-size:13px; color:var(--po-muted); }
+html[data-theme] :is(.boardActivityCard,.boardVialsCard) .dashLabel:not(#x):not(#y), html[data-theme] .vialRemainingLabel:not(#x):not(#y) { display:block; margin:0 0 2px; font-size:12.5px; font-weight:500; letter-spacing:0; text-transform:none; color:var(--po-muted)!important; }
+html[data-theme] .inventoryLegend { font-size:12.5px; color:var(--po-muted); }
+/* The full-screen board has no menu, wherever the menu is. */
+html[data-theme] body.boardMode .vialDestinations:not(#p1-x):not(#p1-y):not(#p1-z) { display:none; }
+/* Pause and Delete keep a color of their own, readable on light and dark. */
+html[data-theme="light"] .protocolActionBtn.warn:not(#x):not(#y) { color:#74561d!important; } html[data-theme="dark"] .protocolActionBtn.warn:not(#x):not(#y) { color:#e8bd6b!important; }
+html[data-theme="dark"] :is(.stockActionBtn,.historyActionBtn,.logActionBtn).danger:not(#x):not(#y) { color:#f09a90!important; } html[data-theme] .appView .emptyDay, html[data-theme] .protocolActionBtn:not(.primary):not(.warn):not(#x):not(#y) { opacity:1; color:var(--po-ink)!important; }
+html[data-theme] body.boardMode #boardPanel:not(#x) { width:100%; margin:0 auto; } html[data-theme] body.boardMode .boardMetricGrid:not(#x) { max-width:none; }
