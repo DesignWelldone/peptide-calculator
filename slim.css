@@ -1,4 +1,5 @@
-/* Team #486: VialTrack in the layout every product shares. Sizes come from the kit (paper-one-layout.css, made from paper-one
+/* Team #486: VialTrack in the layout every product shares. index.html still carries older looks that use !important; the
+   ":not(#x)" here only makes a rule strong enough to win over them (#x and #y do not exist). Sizes come from the kit (paper-one-layout.css, made from paper-one
    layout.json): change a number there, not here. Loaded last. Looks only: no records, no math. */
 :root { --slim-top:36px; --slim-button:40px; --slim-title:22px; --slim-row:var(--p1-control);
   --slim-bar:calc(var(--p1-phone-row-gap) + var(--slim-row) + max(var(--p1-phone-edge),env(safe-area-inset-bottom,0px))); --slim-side:var(--p1-phone-side);
@@ -120,7 +121,6 @@ html[data-theme] :is(.vialActionBtn,.stockActionBtn,.historyActionBtn,.protocolA
 html[data-theme] #panelRecon .results:not(#x) { padding:0; margin:12px 0 0; border:0!important; background:none!important; box-shadow:none; } html[data-theme] .drawbox:not(#x) { padding:12px; } html[data-theme] :is(.drawval,.drawval small):not(#x) { color:var(--po-ink)!important; }
 html[data-theme] .drawlabel:not(#x) { font-size:12.5px; font-weight:500; letter-spacing:0; text-transform:none; color:var(--po-muted)!important; }
 html[data-theme] :is(.reset,.homeTextBtn):not(#x) { min-height:36px; height:36px; font-size:13.5px; position:relative; } html[data-theme] :is(.reset,.homeTextBtn):not(#x)::after { content:""; position:absolute; inset:-4px; }
-html[data-theme] :is(.sectiontitle,.reset):not(#x) { text-transform:lowercase!important; } html[data-theme] :is(.sectiontitle,.reset):not(#x)::first-letter { text-transform:uppercase; }
 html[data-theme] :is(#panelNasal .card,#panelRecon .card + *):not(#x) { margin-top:var(--p1-gap); } html[data-theme] .sidebar:not(#x) { padding:14px; border:0!important; border-radius:var(--p1-control-round); background:var(--box)!important; box-shadow:none; } html[data-theme] .sidebar :is(.warning,.conversion,.conversions,.quick,.box):not(#x) { border:0; }
 html[data-theme] :is(.weightChart,.weightMiniChart,.boardWeightChart) :is(polyline,path[stroke]) { stroke:var(--po-accent)!important; } html[data-theme] :is(.weightChart,.weightMiniChart,.boardWeightChart) :is(polygon,path:not([stroke])) { fill:color-mix(in srgb,var(--po-accent) 22%,transparent)!important; } html[data-theme] :is(.weightChart,.weightMiniChart,.boardWeightChart) circle { fill:var(--po-accent)!important; stroke:var(--po-canvas)!important; }
 html[data-theme] .protocolStatus:not(#x) { border:0; padding:3px 8px; border-radius:8px; background:var(--soft); font-size:12px; text-transform:none; letter-spacing:0; } html[data-theme] .protocolStatus:not(#x)::first-letter { text-transform:uppercase; } html[data-theme] .protocolStatus:not(#x) { display:inline-block; }
@@ -145,7 +145,25 @@ html[data-theme] :is(.trackerComposer,.weightComposer):not(#x) .inputcard :is(in
 html[data-theme] .inputs .inputcard:not(:has(.unitToggle)) .inrow { grid-column:2/-1; }
 html[data-theme] :is(.inventoryControls,.trackerControls):not(#x):not(#y) { flex-direction:row; align-items:center; } html[data-theme] .vialAppearanceShortcut { white-space:nowrap; }
 @media (min-width:700px) { html[data-theme] #morePanel:not(#x) { grid-template-rows:auto 1fr; } html[data-theme] #morePanel:not(#x) > .moreGroup:nth-of-type(3) { grid-area:1/2/3/3; } }
-/* + on Weight sits in the top row, left of the three dots. */
-html[data-theme] .weightTopBar .roundAddBtn.roundAddBtn:not(#x) { display:grid; place-items:center; position:absolute; z-index:501; top:max(var(--p1-phone-edge),env(safe-area-inset-top,0px)); right:calc(max(var(--slim-side),env(safe-area-inset-right,0px)) + var(--slim-button) + var(--p1-phone-row-between)); width:var(--slim-button); height:var(--slim-top); min-height:0; padding:0; border:0; border-radius:9px; background:var(--po-accent)!important; color:var(--po-on-accent)!important; font-size:20px; line-height:1; box-shadow:none; }
 html[data-theme] :is(.stockActionBtn,.historyActionBtn,.logActionBtn).danger:not(#x):not(#y) { color:color-mix(in srgb,#c0392b 75%,var(--po-ink))!important; }
 html[data-theme] .boardActivityDay.today .boardActivityLabel:not(#x) { color:var(--po-ink); font-weight:700; }
+/* + on Weight, in the top row. */
+.vialAddButton { display:none; } html[data-theme] body[data-vial-view="weight"] .vialChrome .vialAddButton.vialAddButton { display:inline-grid; place-items:center; background:var(--po-accent); color:var(--po-on-accent); }
+/* Small pills: 44 to touch. */
+html[data-theme] :is(.vialContext button,.viewToggleBtn,.weightRangeBtn,.subtab,.unitBtn):not(#x) { position:relative; } html[data-theme] :is(.vialContext button,.viewToggleBtn,.weightRangeBtn,.subtab,.unitBtn):not(#x)::after { content:""; position:absolute; inset:-5px 0; }
+
+/* 11. States keep their own color: running low, needs a look, done, skipped, paused, today. */
+html[data-theme] { --warn:#e2a947; }
+html[data-theme] .boardStatusBanner.attention:not(#x):not(#y) { background:color-mix(in srgb,var(--warn) 24%,var(--po-canvas))!important; } html[data-theme] .boardStatusBanner.attention .boardStatusDot { background:var(--warn); }
+html[data-theme] .boardProgress.low > div:not(#x):not(#y), html[data-theme] .boardActivityDay.today .boardActivityBar:not(#x):not(#y) { background:var(--warn)!important; }
+html[data-theme] .protocolCard.completed:not(#x):not(#y) { background:var(--po-accent-soft)!important; } html[data-theme] .protocolCard.skipped:not(#x):not(#y) { background:color-mix(in srgb,var(--warn) 14%,var(--po-canvas))!important; opacity:1; } html[data-theme] .protocolCard.paused:not(#x) { opacity:.75; } html[data-theme] .vialCard.archived:not(#x) { opacity:.8; }
+html[data-theme] .protocolStatus:is(.completed,.skipped):not(#x):not(#y) { color:var(--po-ink)!important; }
+html[data-theme] :is(.iconTextBtn,.vialDestinations > button) { position:relative; } html[data-theme] :is(.iconTextBtn,.vialDestinations > button)::after { content:""; position:absolute; inset:-4px 0; }
+html[data-theme] .boardMetricGrid:not(#x):not(#y) { grid-template-columns:repeat(2,minmax(0,1fr)); } @media (min-width:700px) { html[data-theme] .boardMetricGrid:not(#x):not(#y) { grid-template-columns:repeat(4,minmax(0,1fr)); } html[data-theme] #installArea { justify-content:flex-start; } }
+html[data-theme] :is(.trackerComposer,.weightComposer) ::placeholder, html[data-theme] .historySearch::placeholder { color:var(--po-muted)!important; opacity:1; }
+/* The top row stays put: "hidden" on the page itself turned it into a second scroll box and switched sticky off. */
+html[data-theme], html[data-theme] body, html[data-theme] body .container.container { overflow-x:clip!important; overflow-y:visible!important; }
+html[data-theme] :is(.trackerComposer,.weightComposer,.vialCard,.stockCard,.historyCard,#reconResults) { scroll-margin-top:calc(var(--slim-head) + 52px); }
+html[data-theme] body.boardMode .container.container { padding-top:max(12px,env(safe-area-inset-top,0px))!important; padding-bottom:12px!important; } html[data-theme] body.boardMode .boardActionButton.primary:not(#x) { background:var(--po-accent)!important; color:var(--po-on-accent)!important; }
+html[data-theme] .appView :is([class*="empty" i],[class*="Empty"]):not(#x) { border:0!important; box-shadow:none; } html[data-theme] .emptyIcon:not(#x) { display:none; }
+html[data-theme] :is(.trackerDatePicker,#usageRange):not(#x):not(#y) { border:0!important; border-radius:var(--p1-phone-row-round); background:var(--box)!important; } html[data-theme] #usageRange:not(#x):not(#y) { background:var(--inner)!important; }

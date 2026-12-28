@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="./icons/paper-one/vial-180.png">
 
 <title>VialTrack</title>
-<meta name="vialtrack-version" content="14.7.2">
+<meta name="vialtrack-version" content="14.8.0">
 <meta name="description" content="Offline vial calculations, user-created protocols, inventory, history, and weight tracking.">
 <script>
 /* Menu position (team #194, ⋮ > Appearance), saved per device as vialtrack-nav: the kit's first-paint script. */
@@ -2943,11 +2943,11 @@ html[data-theme="light"] optgroup {
 }
 
 </style>
-<link rel="stylesheet" href="./navigation.css?v=14.7.2">
-<link rel="stylesheet" href="./paper-one-gestures.css?v=14.7.2">
-<link rel="stylesheet" href="./paper-one-nav.css?v=14.7.2">
-<link rel="stylesheet" href="./paper-one-layout.css?v=14.7.2">
-<link rel="stylesheet" href="./slim.css?v=14.7.2">
+<link rel="stylesheet" href="./navigation.css?v=14.8.0">
+<link rel="stylesheet" href="./paper-one-gestures.css?v=14.8.0">
+<link rel="stylesheet" href="./paper-one-nav.css?v=14.8.0">
+<link rel="stylesheet" href="./paper-one-layout.css?v=14.8.0">
+<link rel="stylesheet" href="./slim.css?v=14.8.0">
 <style>#usagePanel .moreStaticRow select{justify-self:start;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--text);font:inherit}.usageStatus{margin:0;padding:0 14px 12px;color:var(--muted);font-size:.78rem}.usageStatus:empty{display:none}</style>
 </head>
 <body>
@@ -2958,6 +2958,7 @@ html[data-theme="light"] optgroup {
     <button id="vialBackButton" class="vialIconButton hidden" type="button" aria-label="Back" onclick="window.history.back()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>
     <span id="vialPageIcon" class="vialPageIcon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg></span>
     <button id="vialPageTitle" class="vialPageTitle noParts" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="vialParts" onclick="openVialParts(this)"><b><span id="vialPageName">Home</span><svg class="vialChev" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></b></button>
+    <button id="vialAddWeight" class="vialIconButton vialAddButton" type="button" aria-label="Add weight" onclick="openWeightComposer()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
     <button id="vialOptionsButton" class="vialIconButton" type="button" aria-label="Page options" aria-haspopup="dialog" aria-expanded="false" aria-controls="vialOptions" popovertarget="vialOptions" onclick="positionVialOptions()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.5" fill="currentColor" stroke="none"/></svg></button>
   </header>
   <nav id="vialContext" class="vialContext hidden" aria-label="Vials">
@@ -3431,7 +3432,7 @@ html[data-theme="light"] optgroup {
     <div class="moreGroup"><div class="moreGroupTitle">About</div>
       <button class="moreRow supportRow" type="button" disabled aria-disabled="true"><span class="moreRowIcon">$</span><span><strong>Support VialTrack</strong><small>Contributions are not available yet</small></span><span class="moreChevron">›</span></button>
       <button class="moreRow" type="button" onclick="showView('usage')"><span class="moreRowIcon"><svg class="appNavSvg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span><strong>Your Usage</strong><small>Which screens you use, kept on this device</small></span><span class="moreChevron">›</span></button>
-      <div class="moreStaticRow"><span><strong>VialTrack</strong><small>Version 14.7.2</small></span></div>
+      <div class="moreStaticRow"><span><strong>VialTrack</strong><small>Version 14.8.0</small></span></div>
       <div class="moreStaticRow"><span><strong>Data</strong><small>Stored on this device unless you export it</small></span></div>
     </div>
   </section>
@@ -3476,7 +3477,7 @@ html[data-theme="light"] optgroup {
 
     <section id="panelRecon" class="appView hidden">
       <div class="card">
-        <div class="sectionhead"><span class="sectiontitle">INPUTS</span><button class="reset" onclick="resetRecon()">RESET</button></div>
+        <div class="sectionhead"><span class="sectiontitle">Inputs</span><button class="reset" onclick="resetRecon()">Reset</button></div>
         <div class="inputs">
           <div class="inputcard">
             <label class="label">Vial Size</label>
@@ -3508,7 +3509,7 @@ html[data-theme="light"] optgroup {
 
         <div id="reconResults" class="results">
           <div class="drawbox">
-            <div class="drawlabel">DRAW TO</div>
+            <div class="drawlabel">Draw to</div>
             <div class="drawval"><span id="drawUnits">—</span> <small>IU</small></div>
           </div>
 
@@ -3594,7 +3595,7 @@ html[data-theme="light"] optgroup {
         </div>
 
         <div id="nasalVial">
-          <div class="sectionhead"><span class="sectiontitle">INPUTS</span><button class="reset" onclick="resetNasalVial()">RESET</button></div>
+          <div class="sectionhead"><span class="sectiontitle">Inputs</span><button class="reset" onclick="resetNasalVial()">Reset</button></div>
           <div class="inputs">
             <div class="inputcard">
               <label class="label">Vial Size</label>
@@ -3627,7 +3628,7 @@ html[data-theme="light"] optgroup {
         </div>
 
         <div id="nasalBottle" class="hidden">
-          <div class="sectionhead"><span class="sectiontitle">INPUTS</span><button class="reset" onclick="resetBottle()">RESET</button></div>
+          <div class="sectionhead"><span class="sectiontitle">Inputs</span><button class="reset" onclick="resetBottle()">Reset</button></div>
           <div class="inputs">
             <div class="inputcard">
               <label class="label">Mass in Bottle</label>
@@ -4361,7 +4362,7 @@ async function exportHistory(){
   try{ protocols=await getAllProtocols(); protocolActions=await getAllProtocolActions(); }catch(e){}
   const payload = {
     app:'VialTrack',
-    version:'14.7.2',
+    version:'14.8.0',
     exportedAt:new Date().toISOString(),
     reconstitutions:records,
     stockInventory,
@@ -6017,7 +6018,7 @@ async function renderBoard(){
 
 
 <script>
-const VIAL_APP_VERSION = '14.7.2';
+const VIAL_APP_VERSION = '14.8.0';
 let vialTrackRegistration = null;
 let vialTrackWaitingWorker = null;
 let vialTrackUpdateDismissed = false;
@@ -6161,12 +6162,12 @@ async function eraseAllLocalData(){
     Object.keys(localStorage).filter(k=>k.toLowerCase().includes('vial')).forEach(k=>localStorage.removeItem(k)); location.reload(); }catch(e){vtDbPromise=null;alert('Could not erase local data. Close other VialTrack tabs and try again.')}
 }
 </script>
-<script src="./usage.js?v=14.7.2"></script>
-<script src="./navigation.js?v=14.7.2"></script>
+<script src="./usage.js?v=14.8.0"></script>
+<script src="./navigation.js?v=14.8.0"></script>
 <script type="module">
 // Team #169 (Look 4): the house page touches from the paper-one kit, same as Blob and Homebase.
-import { slideAwayTop, pullRefresh, sheetDrag } from './paper-one-gestures.js?v=14.7.2';
-import { startNav } from './paper-one-nav.js?v=14.7.2';
+import { slideAwayTop, pullRefresh, sheetDrag } from './paper-one-gestures.js?v=14.8.0';
+import { startNav } from './paper-one-nav.js?v=14.8.0';
 const options = document.getElementById('vialOptions');
 const parts = document.getElementById('vialParts');
 // Team #194: Menu position (Auto / Bottom / Side), saved per device as vialtrack-nav. Side = the bar down the left edge.

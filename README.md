@@ -2,6 +2,8 @@
 
 An offline-capable app for vial calculations, inventory, history, weight tracking, and a local status board. Personal records stay on the device unless the user exports a backup.
 
+Version 14.8.0 brings the layout every DesignWelldone product shares: slim top and bottom rows, the menu as a narrow box at the left when a phone is sideways or the screen is wide (⋮ > Appearance > Menu position still decides), plain soft boxes without outlines, one line per value in the calculators, and two or three columns on computers. Weight's + is in the top row; the status board is under Tools. The sizes come from the paper-one kit (`paper-one-layout.css`); VialTrack's own rules are in `slim.css`, loaded last. Records and calculations are unchanged.
+
 Version 14.7.2 fixes: the Today list and the Track date follow the calendar when the app stays open overnight; Log Use always starts on today; importing a backup only adds what is missing and never doubles, changes or removes what is already on the device, and it asks first because entries deleted since the backup come back; vials restored from a backup keep the right history link; editing an old entry keeps its archived vial; a calculator hides its last answer while an input is blank or zero; Erase All waits until other open VialTrack tabs are closed; and a host error page, a wifi sign-in page or a half-arrived update can no longer replace the saved offline app.
 
 Version 14.7.1 brings the house menu: a bottom bar (Home, Track, Vials, Weight, Tools) in place of the menu drawer, the page name at top left (its arrow lists the parts of Vials and Tools), Settings in ⋮ > Settings & backup, and ⋮ > Appearance > Menu position (Auto, Bottom or Side, saved on this device).
