@@ -1,12 +1,12 @@
 /* Team #486: VialTrack in the layout every product shares. index.html still carries older looks that use !important; the
    ":not(#x)" here only makes a rule strong enough to win over them (#x and #y do not exist). Sizes come from the kit (paper-one-layout.css, made from paper-one
    layout.json): change a number there, not here. Loaded last. Looks only: no records, no math. */
-:root { --slim-top:36px; --slim-button:40px; --slim-title:22px; --slim-row:var(--p1-control);
+:root { --slim-top:var(--p1-wide-top-row); --slim-button:var(--p1-wide-top-button); --slim-title:var(--p1-wide-top-words); --slim-picture:var(--p1-wide-top-picture); --slim-row:var(--p1-wide-bottom-row);
   --slim-bar:calc(var(--p1-phone-row-gap) + var(--slim-row) + max(var(--p1-phone-edge),env(safe-area-inset-bottom,0px))); --slim-side:var(--p1-phone-side);
   --slim-head:calc(max(var(--p1-phone-edge),env(safe-area-inset-top,0px)) + var(--slim-top) + var(--p1-phone-top-gap)); }
 html[data-theme] { --box:color-mix(in srgb,var(--po-ink) 6%,var(--po-canvas)); --inner:var(--po-canvas); --here:color-mix(in srgb,var(--po-accent) 45%,var(--po-canvas)); --soft:color-mix(in srgb,var(--po-ink) 9%,transparent); --vial-top:var(--slim-head)!important; }
-@media (max-width:600px) and (orientation:portrait) { :root { --slim-top:var(--p1-phone-top-row); --slim-button:36px; --slim-title:18px; --slim-row:var(--p1-phone-row); } }
-@media (max-height:520px) { :root { --slim-top:32px; --slim-title:20px; --slim-row:var(--p1-phone-row); } }
+@media (max-width:600px) and (orientation:portrait) { :root { --slim-top:var(--p1-phone-top-row); --slim-button:var(--p1-phone-top-button); --slim-title:var(--p1-phone-top-words); --slim-picture:var(--p1-phone-top-picture); --slim-row:var(--p1-phone-bottom-row); } }
+@media (max-height:520px) { :root { --slim-top:var(--p1-short-top-row); --slim-button:var(--p1-short-top-button); --slim-title:var(--p1-short-top-words); --slim-picture:var(--p1-short-top-picture); --slim-row:var(--p1-short-bottom-row); } }
 
 /* 1. Page: full width, 12 at the sides, 10 between boxes. */
 html[data-theme] body:not(.boardMode) { padding-bottom:calc(var(--slim-bar) + 12px); }
@@ -18,7 +18,7 @@ html[data-theme] .appView > * { margin:0!important; } html[data-theme] .appView 
 /* 2. Top row. */
 html[data-theme] .vialChrome { margin:0; border:0; }
 html[data-theme] .vialChrome .header.header { gap:8px; min-height:0; height:var(--slim-head); box-sizing:border-box; padding:max(var(--p1-phone-edge),env(safe-area-inset-top,0px)) 0 var(--p1-phone-top-gap)!important; }
-html[data-theme] .vialPageIcon { width:var(--p1-phone-top-picture); height:var(--p1-phone-top-picture); margin:0; border-radius:7px; background:var(--box); } .vialPageIcon.vialPageIcon svg { width:16px; height:16px; }
+html[data-theme] .vialPageIcon { width:var(--slim-picture); height:var(--slim-picture); margin:0; border-radius:7px; background:var(--box); } .vialPageIcon.vialPageIcon svg { width:16px; height:16px; }
 html[data-theme] .vialPageTitle { padding:0; min-height:var(--slim-top); } html[data-theme] .vialPageTitle b { font-size:var(--slim-title); line-height:var(--slim-top); }
 html[data-theme] .vialPageTitle .vialChev { display:none; }
 html[data-theme] .vialChrome .vialIconButton:not(.hidden):not([hidden]) { position:relative; flex:0 0 var(--slim-button); width:var(--slim-button); height:var(--slim-top); min-height:0; padding:0; border-radius:9px; background:var(--box); } html[data-theme] .vialChrome .vialIconButton svg { width:18px; height:18px; }
@@ -31,15 +31,15 @@ html[data-theme] .vialContext button[aria-current] { background:var(--here); fon
 /* 3. The places: a slim row at the bottom, one narrow box at the left of anything wider. */
 html[data-theme] .vialDestinations:not(#p1-x) { gap:var(--p1-phone-row-between); border:0; padding:var(--p1-phone-row-gap) max(var(--slim-side),env(safe-area-inset-right,0px)) max(var(--p1-phone-edge),env(safe-area-inset-bottom,0px)) max(var(--slim-side),env(safe-area-inset-left,0px)); }
 html[data-theme] .vialDestinations:not(#p1-x) > button { max-width:none; height:var(--slim-row); min-height:0; max-height:none; gap:2px; border-radius:var(--p1-phone-row-round); background:var(--box); }
-html[data-theme] .vialDestinations svg { width:18px; height:18px; } html[data-theme] .vialDestinations span { font-size:10.5px; line-height:1.2; }
+html[data-theme] .vialDestinations svg { width:var(--p1-phone-bottom-picture); height:var(--p1-phone-bottom-picture); } html[data-theme] .vialDestinations span { font-size:11.5px; line-height:1.2; }
 html[data-theme] .vialDestinations:not(#p1-x) > button[aria-current] { background:var(--here)!important; color:var(--po-ink); font-weight:650; }
-html[data-nav="side"] { --rail:calc(var(--p1-rail-edge) + 72px + var(--p1-rail-gap) + env(safe-area-inset-left,0px)); --p1-rail-space:var(--rail); --slim-bar:0px; }
+html[data-nav="side"] { --rail:calc(var(--p1-rail-edge) + var(--p1-rail-width) + var(--p1-rail-gap) + env(safe-area-inset-left,0px)); --p1-rail-space:var(--rail); --slim-bar:0px; }
 html[data-nav="side"][data-theme] body:not(.boardMode) .container.container { padding-left:0!important; }
-html[data-nav="side"][data-theme] .vialDestinations:not(#p1-x):not(#p1-y) { inset:var(--slim-head) auto auto calc(var(--p1-rail-edge) + env(safe-area-inset-left,0px)); flex-direction:column; gap:2px; width:72px; height:auto; padding:6px; border-radius:var(--p1-control-round); background:var(--box); }
-html[data-nav="side"][data-theme] .vialDestinations:not(#p1-x):not(#p1-y) > button { flex:none; width:100%; height:48px; border-radius:10px; background:transparent; }
-html[data-nav="side"][data-theme] .vialDestinations svg { width:20px; height:20px; } html[data-nav="side"][data-theme] .vialDestinations span { font-size:11px; }
+html[data-nav="side"][data-theme] .vialDestinations:not(#p1-x):not(#p1-y) { inset:var(--slim-head) auto auto calc(var(--p1-rail-edge) + env(safe-area-inset-left,0px)); flex-direction:column; gap:2px; width:var(--p1-rail-width); height:auto; padding:var(--p1-rail-pad); border-radius:var(--p1-control-round); background:var(--box); }
+html[data-nav="side"][data-theme] .vialDestinations:not(#p1-x):not(#p1-y) > button { flex:none; width:100%; height:var(--p1-rail-row); border-radius:10px; background:transparent; }
+html[data-nav="side"][data-theme] .vialDestinations svg { width:var(--p1-rail-picture); height:var(--p1-rail-picture); } html[data-nav="side"][data-theme] .vialDestinations span { display:block; font-size:11.5px; }
 html[data-nav="side"][data-theme] body:not(.boardMode)::before { border:0; }
-html[data-nav="side"][data-theme] body:not(.boardMode) .vialRailMark { width:32px; height:32px; left:calc(var(--p1-rail-edge) + 20px + env(safe-area-inset-left,0px)); top:max(var(--p1-phone-edge),env(safe-area-inset-top,0px)); }
+html[data-nav="side"][data-theme] body:not(.boardMode) .vialRailMark { width:var(--p1-rail-mark); height:var(--p1-rail-mark); left:calc(var(--p1-rail-edge) + (var(--p1-rail-width) - var(--p1-rail-mark)) / 2 + env(safe-area-inset-left,0px)); top:max(var(--p1-phone-edge),env(safe-area-inset-top,0px)); }
 html[data-nav="side"][data-theme] .vialPageIcon:not([hidden]) { display:grid; }
 
 /* 4. Page names are in the top row: the big cards that repeat them go, their buttons stay as one row. */
@@ -169,7 +169,7 @@ html[data-theme] .appView :is([class*="empty" i],[class*="Empty"]):not(#x) { bor
 html[data-theme] :is(.trackerDatePicker,#usageRange):not(#x):not(#y) { border:0!important; border-radius:var(--p1-phone-row-round); background:var(--box)!important; } html[data-theme] #usageRange:not(#x):not(#y) { background:var(--inner)!important; }
 html[data-theme] .saveReconstitution .inputcard input:not(#x) { width:100%; min-height:44px; padding:0 10px; border:0!important; border-radius:10px; background:var(--box)!important; font-size:16px; }
 /* A very short screen (sideways, with the browser's own bar): the side menu shrinks to fit instead of running off. */
-html[data-nav="side"][data-theme] .vialDestinations:not(#p1-x):not(#p1-y) { max-height:calc(100dvh - var(--slim-head) - 8px); overflow-y:auto; scrollbar-width:none; } html[data-nav="side"][data-theme] .vialDestinations:not(#p1-x):not(#p1-y) > button { flex:0 1 48px; min-height:38px; }
+html[data-nav="side"][data-theme] .vialDestinations:not(#p1-x):not(#p1-y) { max-height:calc(100dvh - var(--slim-head) - 8px); overflow-y:auto; scrollbar-width:none; } html[data-nav="side"][data-theme] .vialDestinations:not(#p1-x):not(#p1-y) > button { flex:0 1 var(--p1-rail-row); min-height:38px; }
 @media (max-height:310px) { html[data-nav="side"][data-theme] .vialDestinations:not(#p1-x):not(#p1-y) > button { gap:0; } html[data-nav="side"][data-theme] .vialDestinations svg { width:18px; height:18px; } }
 /* mg or mcg changes a dose a thousandfold: the chosen one stands out everywhere. */
 html[data-theme] .unitBtn.active:not(#x):not(#y) { background:var(--po-accent)!important; color:var(--po-on-accent)!important; font-weight:700; }
