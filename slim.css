@@ -145,3 +145,7 @@ html[data-theme] :is(.trackerComposer,.weightComposer):not(#x) .inputcard :is(in
 html[data-theme] .inputs .inputcard:not(:has(.unitToggle)) .inrow { grid-column:2/-1; }
 html[data-theme] :is(.inventoryControls,.trackerControls):not(#x):not(#y) { flex-direction:row; align-items:center; } html[data-theme] .vialAppearanceShortcut { white-space:nowrap; }
 @media (min-width:700px) { html[data-theme] #morePanel:not(#x) { grid-template-rows:auto 1fr; } html[data-theme] #morePanel:not(#x) > .moreGroup:nth-of-type(3) { grid-area:1/2/3/3; } }
+/* + on Weight sits in the top row, left of the three dots. */
+html[data-theme] .weightTopBar .roundAddBtn.roundAddBtn:not(#x) { display:grid; place-items:center; position:absolute; z-index:501; top:max(var(--p1-phone-edge),env(safe-area-inset-top,0px)); right:calc(max(var(--slim-side),env(safe-area-inset-right,0px)) + var(--slim-button) + var(--p1-phone-row-between)); width:var(--slim-button); height:var(--slim-top); min-height:0; padding:0; border:0; border-radius:9px; background:var(--po-accent)!important; color:var(--po-on-accent)!important; font-size:20px; line-height:1; box-shadow:none; }
+html[data-theme] :is(.stockActionBtn,.historyActionBtn,.logActionBtn).danger:not(#x):not(#y) { color:color-mix(in srgb,#c0392b 75%,var(--po-ink))!important; }
+html[data-theme] .boardActivityDay.today .boardActivityLabel:not(#x) { color:var(--po-ink); font-weight:700; }
