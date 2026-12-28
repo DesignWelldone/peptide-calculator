@@ -185,3 +185,6 @@ html[data-theme] body.boardMode .vialDestinations:not(#p1-x):not(#p1-y):not(#p1-
 html[data-theme="light"] .protocolActionBtn.warn:not(#x):not(#y) { color:#74561d!important; } html[data-theme="dark"] .protocolActionBtn.warn:not(#x):not(#y) { color:#e8bd6b!important; }
 html[data-theme="dark"] :is(.stockActionBtn,.historyActionBtn,.logActionBtn).danger:not(#x):not(#y) { color:#f09a90!important; } html[data-theme] .appView .emptyDay, html[data-theme] .protocolActionBtn:not(.primary):not(.warn):not(#x):not(#y) { opacity:1; color:var(--po-ink)!important; }
 html[data-theme] body.boardMode #boardPanel:not(#x) { width:100%; margin:0 auto; } html[data-theme] body.boardMode .boardMetricGrid:not(#x) { max-width:none; }
+/* Side picked on an upright phone: the four numbers two by two, there is no room for four. */
+@media (max-width:600px) and (orientation:portrait) { html[data-nav="side"][data-theme] .homeCompactStats:not(#x) { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:600px) and (orientation:portrait) { html[data-nav="side"][data-theme] .vialPageIcon:not([hidden]):not(#x) { display:none; } }
