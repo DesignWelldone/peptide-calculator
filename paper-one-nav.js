@@ -1,16 +1,17 @@
 /* Paper One menu position v1.2.0 - GENERATED copy of DesignWelldone/paper-one nav.js. Edit the kit, not this file. */
 // Paper One menu position (team #185, built once for every product in team #194). STYLE.md section 2:
-// ⋮ > Appearance > Menu position: Auto, Bottom, Side, saved per device like the theme. Bottom stays the default.
+// ⋮ > Appearance > Menu position: Auto, Bottom, Side, saved per device like the theme. Nothing picked: the fallback a product passes (Home: Auto; the others move to Auto one by one, #486).
 //   Side  = the product's own bar buttons down the left edge (a rail), icons only when the rail is narrow.
-//   Auto  = side on a wide screen or a phone held sideways, bottom otherwise.
-//   An upright phone always keeps the bottom bar, whatever is picked.
+//   Auto  = side on every screen held sideways and on computers, bottom on upright phones and tablets.
+//   A picked Side counts on every screen, an upright phone too (owner, Dec 27; team #486).
 // The page shows the rail by html[data-nav="side"]; the rail look is in nav.css (.p1-navbar). Each product keeps its own
 // bar markup and its own key (saved name: never rename a product's key once it ships).
 export const NAV = {
   choices: [["auto", "Auto"], ["bottom", "Bottom"], ["side", "Side"]],
   fallback: "bottom",
-  wide: "(min-width:900px),(orientation:landscape) and (max-height:520px)",   // Auto picks side here
-  phone: "(max-width:600px) and (orientation:portrait)",                      // never side here
+  // Auto picks side here: a screen held sideways, and computers. Not a plain "landscape": the keyboard makes an upright
+  // phone or tablet wider than it is tall for a moment, and the menu must not jump then (owner, Dec 27; team #486).
+  wide: "(min-width:480px) and (min-aspect-ratio:5/4)",
 };
 
 const mq = (q) => { try { return window.matchMedia(q); } catch (e) { return { matches: false }; } };
@@ -22,7 +23,7 @@ export function navChoice(key, fallback = NAV.fallback) {
 }
 
 /** Whether a choice shows the rail on this screen right now. */
-export const navIsSide = (choice) => !mq(NAV.phone).matches && (choice === "side" || (choice === "auto" && mq(NAV.wide).matches));
+export const navIsSide = (choice) => choice === "side" || (choice === "auto" && mq(NAV.wide).matches);
 
 // The first-paint script (a plain inline script in each page's <head>, so the page never jumps from bottom to side) is
 // paper-one-nav-boot.js, made by build.py from NAV above: P1NavBoot(key, fallback) sets html[data-nav="side"].
@@ -47,7 +48,7 @@ export function startNav({ key, fallback = NAV.fallback, onChange } = {}) {
   };
   apply(true);
   const again = () => apply(false);
-  for (const q of [NAV.wide, NAV.phone]) { const m = mq(q); try { m.addEventListener("change", again); } catch (e) { try { m.addListener(again); } catch (e2) {} } }
+  for (const q of [NAV.wide]) { const m = mq(q); try { m.addEventListener("change", again); } catch (e) { try { m.addListener(again); } catch (e2) {} } }
   window.addEventListener("storage", (e) => { if (e.key === key || e.key === null) again(); });
   return {
     choice: () => navChoice(key, fb()),
